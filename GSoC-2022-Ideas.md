@@ -4,14 +4,14 @@ However, feel free to propose any project idea that you like to improve [LPython
 
 https://github.com/lcompilers/lpython/issues
 
-If you are interested in applying, please get in touch with us at either our Zulip chat or our mailinglist:
+If you are interested in applying, please get in touch with us at either our Zulip chat or our mailing list:
 
 * https://lfortran.zulipchat.com
 * https://groups.io/g/lfortran
 
-We will help answer questions and help with finding and refining a project idea. You do not need to have a prior experience with compilers, we will teach you. It is fun. LPython is written in C++, but we do not use many advanced features and if you have any programming experience you will be able to pick it up.
+We will help answer questions and help with finding and refining a project idea. You do not need to have prior experience with compilers, we will teach you. It is fun. LPython is written in C++, but we do not use many advanced features and if you have any programming experience you will be able to pick it up.
 
-Here are a few projects for inspiration, they contain a mix of well developed ideas and less developed ideas. You are welcome to propose your own idea as well.
+Here are a few projects for inspiration, they contain a mix of well-developed ideas and less developed ideas. You are welcome to propose your own idea as well.
 
 
 # Mentors
@@ -29,7 +29,7 @@ Potential mentors:
 
 ## Very fast parser to AST
 
-Right now we use the CPython itself to do the parsing to CPython AST, then we convert to LPython AST from Python: https://github.com/lcompilers/lpython/blob/f81caecd9897ac38cc6c08eb8ca22793cbb1dddc/src/runtime/lpython_parser.py, serialize to a file and deserialize from C++. That is a slow process. In order to get as fast parser as possible, we need to parse from C++ and generate the AST nodes directly. To do that, we should explore whether the CPython parser (implemented in C) could be used. If not, we should write our own parser using re2c and Bison.
+Right now we use the CPython itself to do the parsing to CPython AST, then we convert to LPython AST from Python: https://github.com/lcompilers/lpython/blob/f81caecd9897ac38cc6c08eb8ca22793cbb1dddc/src/runtime/lpython_parser.py, serialize to a file, and deserialize from C++. That is a slow process. In order to get as fast a parser as possible, we need to parse from C++ and generate the AST nodes directly. To do that, we should explore whether the CPython parser (implemented in C) could be used. If not, we should write our own parser using re2c and Bison.
 
 __Expected outcomes:__ LPython can parse any Python code to AST using its own very fast parser.
 
@@ -41,7 +41,7 @@ __Difficulty:__ intermediate, 350 hours
 
 ## Implement Generics
 
-Currently LPython requires all arguments to functions to be typed. In this project we will extend LPython to be able to compile functions where argument types are templates (generic programming). The untyped function becomes a generic function, and then when it is used with concrete types, the template gets instantiated at compile time, ahead of time.
+Currently LPython requires all arguments to functions to be typed. In this project, we will extend LPython to be able to compile functions where argument types are templates (generic programming). The untyped function becomes a generic function, and then when it is used with concrete types, the template gets instantiated at compile-time, ahead of time.
 
 __Expected outcomes:__ LPython can compile untyped code using generics.
 
@@ -103,7 +103,19 @@ __Difficulty:__ intermediate, 350 hours
 
 __Mentors:__ Ondřej Čertík ([@certik](https://github.com/certik))
 
+## Implement modules from the Python standard library
 
+The Python standard library has a lot of modules: https://docs.python.org/3/library/index.html.
+
+The project includes discussing which modules will be needed for LPython (from a scientific computing perspective, in the beginning), creating a priority list, and then implementing each module properly. The aim of this project is to make LPython work for any Python code down the road.
+
+See [#200](https://github.com/lcompilers/lpython/issues/200) as a related issue. Feel free to discuss the details with us.
+
+__Skills preferred:__ Python and C++ programming
+
+__Difficulty:__ intermediate, 350 hours
+
+__Mentors:__ Ondřej Čertík ([@certik](https://github.com/certik))
 
 
 # Medium Priority
@@ -124,7 +136,7 @@ Ondrej Certik ([@certik](https://github.com/certik))
 
 ## Automatic Python wrapping
 
-Add a backend to LPython that automatically exposes (eventually all) LPython module contents to Python. That will allow to use LPython compiled code to be used from CPython itself.
+Add a backend to LPython that automatically exposes (eventually all) LPython module contents to Python. That will allow using LPython compiled code to be used from CPython itself.
 
 __Related issues:__
 - [lfortran#133](https://gitlab.com/lfortran/lfortran/-/issues/133): Automatic wrappers ASR -> Python
