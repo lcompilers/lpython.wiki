@@ -11,7 +11,7 @@ If you are interested in applying, please get in touch with us at either our Zul
 
 We will help answer questions and help with finding and refining a project idea. You do not need to have a prior experience with compilers, we will teach you. It is fun. LPython is written in C++, but we do not use many advanced features and if you have any programming experience you will be able to pick it up.
 
-Here are a few projects for inspiration. You are welcome to propose your own idea.
+Here are a few projects for inspiration, they contain a mix of well developed ideas and less developed ideas. You are welcome to propose your own idea as well.
 
 
 # Mentors
