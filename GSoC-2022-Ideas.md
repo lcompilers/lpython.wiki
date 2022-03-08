@@ -27,6 +27,18 @@ Potential mentors:
 
 # High Priority
 
+## Very fast parser to AST
+
+Right now we use CPython itself to do the parsing to CPython AST, then we convert to LPython AST from Python: https://github.com/lcompilers/lpython/blob/f81caecd9897ac38cc6c08eb8ca22793cbb1dddc/src/runtime/lpython_parser.py, serialize to a file and deserialize from C++. That is a slow process. In order to get as fast parser as possible, we need to parse from C++ and generate the AST nodes directly. To do that, we should explore whether the CPython parser (implemented in C) could be used. If not, we should write our own parser using re2c and Bison.
+
+__Expected outcomes:__ LPython can parse any Python code to AST using its own very fast parser.
+
+__Skills preferred:__ Python and C++ programming
+
+__Difficulty:__ intermediate, 350 hours
+
+**Mentors** - Ondřej Čertík
+
 ## Implement Generics
 
 Currently LPython requires all arguments to functions to be typed. In this project we will extend LPython to be able to compile functions where argument types are templates (generic programming). The untyped function becomes a generic function, and then when it is used with concrete types, the template gets instantiated at compile time, ahead of time.
@@ -39,7 +51,23 @@ __Difficulty:__ intermediate, 350 hours
 
 **Mentors** - Ondřej Čertík
 
+## Implementation of features on the ASR and LLVM level
 
+The roadmap https://github.com/lcompilers/lpython/issues/155 issue contains a list of Python features that we want implemented. Each feature should be implemented at the ASR level and in the LLVM backend to be complete. If AST is missing for a given feature, then it has to be implemented also.
+
+Here you can pick a feature or a set of features from the list and propose it as a GSoC project. In other words, this project idea can accommodate multiple student projects.
+
+List of resources for more information and background:
+
+* [ASR.asdl](https://gitlab.com/lfortran/lfortran/-/blob/0391231553932e7df230c7c88bc05528d5348f85/grammar/ASR.asdl), the comment at the top explains the design motivation
+* [asr_to_llvm.cpp](https://gitlab.com/lfortran/lfortran/-/blob/0391231553932e7df230c7c88bc05528d5348f85/src/lfortran/codegen/asr_to_llvm.cpp) is the LLVM backend
+* [ast_to_asr.cpp](https://gitlab.com/lfortran/lfortran/-/blob/0391231553932e7df230c7c88bc05528d5348f85/src/lfortran/semantics/ast_to_asr.cpp) is the AST -> ASR conversion where all semantics checks are being done and compiler errors reported to the user
+* [Developer Tutorial](https://docs.lfortran.org/developer_tutorial)
+
+If you have any questions, please do not hesitate to ask, we can discuss or provide more details.
+
+__Mentors:__
+Ondrej Certik ([@certik](https://github.com/certik))
 
 ## Allow running LPython in the browser
 
@@ -76,23 +104,7 @@ __Difficulty:__ intermediate, 350 hours
 __Mentors:__ Ondřej Čertík ([@certik](https://github.com/certik))
 
 
-## Implementation of features on the ASR and LLVM level
 
-The roadmap https://github.com/lcompilers/lpython/issues/155 issue contains a list of Python features that we want implemented. Each feature should be implemented at the ASR level and in the LLVM backend to be complete. If AST is missing for a given feature, then it has to be implemented also.
-
-Here you can pick a feature or a set of features from the list and propose it as a GSoC project. In other words, this project idea can accommodate multiple student projects.
-
-List of resources for more information and background:
-
-* [ASR.asdl](https://gitlab.com/lfortran/lfortran/-/blob/0391231553932e7df230c7c88bc05528d5348f85/grammar/ASR.asdl), the comment at the top explains the design motivation
-* [asr_to_llvm.cpp](https://gitlab.com/lfortran/lfortran/-/blob/0391231553932e7df230c7c88bc05528d5348f85/src/lfortran/codegen/asr_to_llvm.cpp) is the LLVM backend
-* [ast_to_asr.cpp](https://gitlab.com/lfortran/lfortran/-/blob/0391231553932e7df230c7c88bc05528d5348f85/src/lfortran/semantics/ast_to_asr.cpp) is the AST -> ASR conversion where all semantics checks are being done and compiler errors reported to the user
-* [Developer Tutorial](https://docs.lfortran.org/developer_tutorial)
-
-If you have any questions, please do not hesitate to ask, we can discuss or provide more details.
-
-__Mentors:__
-Ondrej Certik ([@certik](https://github.com/certik))
 
 # Medium Priority
 
