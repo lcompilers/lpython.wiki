@@ -37,7 +37,7 @@ __Skills preferred:__ Python and C++ programming
 
 __Difficulty:__ intermediate, 350 hours
 
-**Mentors** - Ondřej Čertík, Thirumalai Shaktivel
+**Mentors** - Ondřej Čertík, Thirumalai Shaktivel, Gagandeep Singh
 
 ## Implement Generics
 
@@ -49,7 +49,7 @@ __Skills preferred:__ Python and C++ programming
 
 __Difficulty:__ intermediate, 350 hours
 
-**Mentors** - Ondřej Čertík, Rohit Goswami
+**Mentors** - Ondřej Čertík, Rohit Goswami, Gagandeep Singh
 
 ## Implementation of features on the ASR and LLVM level
 
