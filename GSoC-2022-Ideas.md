@@ -133,6 +133,7 @@ If you have any questions, please do not hesitate to ask, we can discuss or prov
 __Mentors:__
 Ondrej Certik ([@certik](https://github.com/certik))
 
+__Difficulty:__ intermediate, 350 hours
 
 # Low Priority
 
@@ -146,4 +147,4 @@ __Related issues:__
 __Mentors:__
 Ondrej Certik ([@certik](https://github.com/certik)),
 
-
+__Difficulty:__ intermediate, 350 hours
