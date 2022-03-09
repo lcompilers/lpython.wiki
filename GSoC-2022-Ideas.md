@@ -37,7 +37,7 @@ __Skills preferred:__ Python and C++ programming
 
 __Difficulty:__ intermediate, 350 hours
 
-**Mentors** - Ondřej Čertík
+**Mentors** - Ondřej Čertík, Thirumalai Shaktivel
 
 ## Implement Generics
 
@@ -49,7 +49,7 @@ __Skills preferred:__ Python and C++ programming
 
 __Difficulty:__ intermediate, 350 hours
 
-**Mentors** - Ondřej Čertík
+**Mentors** - Ondřej Čertík, Rohit Goswami
 
 ## Implementation of features on the ASR and LLVM level
 
@@ -69,7 +69,7 @@ If you have any questions, please do not hesitate to ask, we can discuss or prov
 __Difficulty:__ easy/intermediate (depending on the task), can be 175 hours or 350 hours
 
 __Mentors:__
-Ondrej Certik ([@certik](https://github.com/certik))
+Ondrej Certik ([@certik](https://github.com/certik)), Gagandeep Singh
 
 ## Allow running LPython in the browser
 
@@ -91,7 +91,7 @@ __Skills preferred:__ Python and C++ programming
 
 __Difficulty:__ intermediate, 350 hours
 
-**Mentors** - Ondřej Čertík
+**Mentors** - Ondřej Čertík, Rohit Goswami
 
 ## Language Server
 
@@ -103,7 +103,7 @@ __Skills preferred:__ Python and C++ programming
 
 __Difficulty:__ intermediate, 350 hours
 
-__Mentors:__ Ondřej Čertík ([@certik](https://github.com/certik))
+__Mentors:__ Ondřej Čertík ([@certik](https://github.com/certik)), Smit Lunagariya
 
 ## Implement modules from the Python standard library
 
@@ -117,7 +117,7 @@ __Skills preferred:__ Python and C++ programming
 
 __Difficulty:__ intermediate, 350 hours
 
-__Mentors:__ Ondřej Čertík ([@certik](https://github.com/certik))
+__Mentors:__ Ondřej Čertík ([@certik](https://github.com/certik)), Naman Gera, Smit Lunagariya
 
 
 # Medium Priority
@@ -131,7 +131,7 @@ The purpose of this project would be to extend this backend to cover more Python
 If you have any questions, please do not hesitate to ask, we can discuss or provide more details.
 
 __Mentors:__
-Ondrej Certik ([@certik](https://github.com/certik))
+Ondrej Certik ([@certik](https://github.com/certik)), Gagandeep Singh
 
 __Difficulty:__ intermediate, 350 hours
 
@@ -145,6 +145,6 @@ __Related issues:__
 - [lfortran#133](https://gitlab.com/lfortran/lfortran/-/issues/133): Automatic wrappers ASR -> Python
 
 __Mentors:__
-Ondrej Certik ([@certik](https://github.com/certik)),
+Ondrej Certik ([@certik](https://github.com/certik)), Rohit Goswami
 
 __Difficulty:__ intermediate, 350 hours
