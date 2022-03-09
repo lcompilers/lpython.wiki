@@ -37,7 +37,7 @@ __Skills preferred:__ Python and C++ programming
 
 __Difficulty:__ intermediate, 350 hours
 
-**Mentors** - Ondřej Čertík, Thirumalai Shaktivel, Gagandeep Singh
+**Mentors** - Ondřej Čertík, Thirumalai Shaktivel
 
 ## Implement Generics
 
