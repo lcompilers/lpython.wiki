@@ -66,6 +66,8 @@ List of resources for more information and background:
 
 If you have any questions, please do not hesitate to ask, we can discuss or provide more details.
 
+__Difficulty:__ easy/intermediate (depending on the task), can be 175 hours or 350 hours
+
 __Mentors:__
 Ondrej Certik ([@certik](https://github.com/certik))
 
