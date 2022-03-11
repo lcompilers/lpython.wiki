@@ -281,17 +281,81 @@ real, allocatable :: x(height, width)
 x = array() ! It will allocate `x` to some shape, and `height`, `weight` will contain the dimensions
 ```
 
-## 2
+### 2
 
+Python:
 ```python
 from typing import Literal as L
 x: Array[float, L[480], L[640]] = Array()
 ```
 
+Fortran:
 ```fortran
 real :: x(480, 640)
 x = array()
 ```
+
+### 3
+
+Python:
+```python
+def pointwise_multiply(
+    x: Array[*Shape],
+    y: Array[*Shape]
+) -> Array[*Shape]: ...
+
+x: Array[Height]
+y: Array[Width]
+z: Array[Height, Width]
+pointwise_multiply(x, x)  # Valid
+pointwise_multiply(x, y)  # Error
+pointwise_multiply(x, z)  # Error
+```
+
+### 4
+
+Python:
+```python
+Shape = TypeVarTuple('Shape')
+Batch = NewType('Batch', int)
+Channels = NewType('Channels', int)
+
+def add_batch_axis(x: Array[*Shape]) -> Array[Batch, *Shape]: ...
+def del_batch_axis(x: Array[Batch, *Shape]) -> Array[*Shape]: ...
+def add_batch_channels(
+  x: Array[*Shape]
+) -> Array[Batch, *Shape, Channels]: ...
+
+a: Array[Height, Width]
+b = add_batch_axis(a)      # Inferred type is Array[Batch, Height, Width]
+c = del_batch_axis(b)      # Array[Height, Width]
+d = add_batch_channels(a)  # Array[Batch, Height, Width, Channels]
+```
+
+### 5
+
+Python:
+```python
+K = TypeVar('K')
+N = TypeVar('N')
+
+def matrix_vector_multiply(x: Array[K, N], Array[N]) -> Array[K]: ...
+
+a: Array[Literal[64], Literal[32]]
+b: Array[Literal[32]]
+matrix_vector_multiply(a, b)
+# Result is Array[Literal[64]]
+```
+
+### 6
+
+Python:
+```python
+def repeat_each_element(x: Array[N]) -> Array[Mul[2, N]]: ...
+```
+
+
+
 
 # Open questions
 
