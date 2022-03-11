@@ -260,6 +260,6 @@ pure (user or intrinsic) function calls, arguments of the function, as well as t
 
 # Open questions
 
-* How to design Python syntax / typing
+* How to design Python syntax / typing for arguments and local arrays (`allocatable` attribute)
 * How to design ASR in the most natural and abstract way
 * Should ASR allow custom lower bounds?
