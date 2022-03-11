@@ -1,6 +1,6 @@
 # Requirements
 
-* We need to be able to represent roughly what Fortran allows, as it is know that the Fortran design allows compilers to deliver excellent performance. However we can go beyond Fortran and try to simplify / abstract some of the concepts, but we need to do at least what Fortran does.
+* We need to be able to represent roughly what Fortran allows, as it is know that the Fortran design allows compilers to deliver excellent performance and they are versatile enough and there is a lot of experience out there using them from 1990 onward. However we can go beyond Fortran and try to simplify / abstract some of the concepts, but we need to do at least what Fortran does.
 
 * We should follow Python's canonical approach where possible, using Python's typing and be consistent with the following documents:
   * https://peps.python.org/pep-0646/
