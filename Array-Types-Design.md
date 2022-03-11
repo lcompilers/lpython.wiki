@@ -15,6 +15,8 @@ These examples show all that Fortran allows, and we will try to come up the most
 
 These arrays do not need an array descriptor, their lower and upper bound is always passed in as arguments (or implicitly 1 for lower bound), and they are always contiguous, so we know all information about these.
 
+Note that the compiler can still pass these using array descriptor, but it doesn't have to, it can also pass them as just a pointer, because no other information is needed.
+
 ### Default lower bound
 
 ```fortran
