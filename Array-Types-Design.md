@@ -414,12 +414,16 @@ do i = 1, n
     r(i) = 1.0_dp / i**2
 enddo
 end subroutine
+
+
+real(dp) :: x(5)
+x = f(5)
 ```
 
 Python:
 ```python
 from ltypes import i32, f64, IntentOut
-from typing import TypeVar, Annotated, Array
+from typing import TypeVar, Annotated, Array, Literal as L
 n = TypeVar('n') # `n` will be equal to the argument name `n`
 def f(n: i32) -> Array[f64, n]:
     i: i32
@@ -427,6 +431,9 @@ def f(n: i32) -> Array[f64, n]:
     for i in range(n):
         r[i] = 1 / i**2
     return r
+
+x: Array[f64, L(5)]
+x = f(5)
 ```
 
 # Open questions
