@@ -11,7 +11,7 @@
 
 Examples of Fortran and Python side by side. These examples show all that Fortran allows, and we try to come up the most natural Python equivalent.
 
-## Explicit-shape arrays
+## Explicit-shape arrays default lower bound
 
 ```fortran
 subroutine f(n, r)
@@ -30,6 +30,19 @@ real(dp), intent(in) :: A(m, n)
 end subroutine
 ```
 
+## Assumed-shape arrays custom lower bounds
+
+```fortran
+subroutine print_eigenvalues(kappa_min, lam)
+integer, intent(in) :: kappa_min
+real(dp), intent(in) :: lam(kappa_min:)
+
+integer :: kappa
+do kappa = kappa_min, ubound(lam, 1)
+    print *, kappa, lam(kappa)
+end do
+end subroutine
+```
 
 # Open questions
 
