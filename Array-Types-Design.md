@@ -251,6 +251,35 @@ end subroutine
 
 When an array is passed to the subroutine, the lower/upper bounds are remapped: the new lower bound is determined from the declaration, and then the upper bound is computed so that the array has the same size (and shape); from the new upper bound, the `integer, dim` parameter is computed (if present) and the array declaration is "bounds checked" to ensure the passed in array size is consistent with the declaration by checking each dimension of the passed in array with the computed runtime dimension in the declaration.
 
+Local variables:
+```fortran
+integer, dim :: n
+real(dp), allocatable :: H(n,n)
+
+n = 10
+allocate(H(n,n)) ! ok
+deallocate(H)
+
+allocate(H(10,10)) ! ok
+deallocate(H)
+
+allocate(H(5,5)) ! error: the dimensions is not equal to (n,n)
+deallocate(H)
+
+allocate(H(n,n+1)) ! error: the dimensions are not equal to (n,n)
+deallocate(H)
+
+n = 5
+allocate(H(5,5)) ! ok
+```
+At the point of calling "allocate", the `dim` variable `n` must be the size of the array being allocated. The easiest to assure that is to
+use the variable `n` itself exactly as in the declaration.
+
+However this has issues if we want to use another variable to allocate `H`. We would need to set `n` explicitly. That seems unfortunate.
+
+The alternative design is that `dim :: n` cannot be used as a local variable. However that is unfortunate inside subroutines where it would be natural.
+
+
 #### ASR Design
 
 At the ASR level, it seems we can thus always define lower and upper bound of an array as an expression. That expression can contain
