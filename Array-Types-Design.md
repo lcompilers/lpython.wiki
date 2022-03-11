@@ -339,12 +339,23 @@ Python:
 K = TypeVar('K')
 N = TypeVar('N')
 
-def matrix_vector_multiply(x: Array[K, N], Array[N]) -> Array[K]: ...
+def matrix_vector_multiply(x: Array[K, N], v: Array[N]) -> Array[K]: ...
 
 a: Array[Literal[64], Literal[32]]
 b: Array[Literal[32]]
 matrix_vector_multiply(a, b)
 # Result is Array[Literal[64]]
+```
+
+
+Fortran:
+```fortran
+function matrix_vector_multiply(x, v) result(y)
+integer, dim :: K = size(x,1), N = size(x,2)  ! Or equivalently `N = size(v)` or `N = size(v,1)`
+real, intent(in) :: x(K,N), v(N)
+real :: y(K)
+...
+end function
 ```
 
 ### 6
@@ -354,7 +365,15 @@ Python:
 def repeat_each_element(x: Array[N]) -> Array[Mul[2, N]]: ...
 ```
 
-
+Fortran:
+```fortran
+function repeat_each_element(x) result(r)
+integer, dim :: N = size(x)
+real, intent(in) :: x(N)
+real :: r(2*N)
+...
+end function
+```
 
 
 # Open questions
