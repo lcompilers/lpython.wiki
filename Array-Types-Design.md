@@ -277,7 +277,7 @@ use the variable `n` itself exactly as in the declaration.
 
 However this has issues if we want to use another variable to allocate `H`. We would need to set `n` explicitly. That seems unfortunate.
 
-The alternative design is that `dim :: n` cannot be used as a local variable. However that is unfortunate inside subroutines where it would be natural.
+The alternative design is that `dim :: n` cannot be used as a local variable. However that is unfortunate inside subroutines where it would be natural. And for local variables it would require a duplication of `n`, one for declaration, another one for the allocate statement.
 
 
 #### ASR Design
