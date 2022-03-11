@@ -258,6 +258,31 @@ pure (user or intrinsic) function calls, arguments of the function, as well as t
 
 # Rosetta Stone
 
+We will "desugar" the Fortran examples, always specifying the lower bound explicitly, and using the "extended" more abstract/general "integer, dim" approach for assumed-shape arrays.
+
+## Examples from PEP 646
+
+In this section we will do all examples from the PEP
+
+### 1
+
+```python
+from typing import NewType
+
+Height = NewType('Height', int)
+Width = NewType('Width', int)
+
+x: Array[float, Height, Width] = Array()
+```
+
+Corresponds to:
+
+```fortran
+integer, dim :: height, width
+real, allocatable :: x(height, width)
+x = array() ! It will allocate `x` to some shape, and `height`, `weight` will contain the dimensions
+```
+
 # Open questions
 
 * How to design Python syntax / typing for arguments and local arrays (`allocatable` attribute)
