@@ -442,8 +442,9 @@ Fortran:
 ```fortran
 function f(n) result(r)
 integer, intent(in) :: n
-real(dp), allocatable :: r(n)
+real(dp), allocatable :: r(:)
 integer :: i
+allocate(r(n))
 do i = 1, n
     r(i) = 1.0_dp / i**2
 enddo
@@ -463,8 +464,8 @@ Python:
 ```python
 from ltypes import i32, f64, IntentOut, Allocatable, deallocate
 from typing import TypeVar, Annotated, Array, Literal as L
-n = TypeVar('n') # `n` will be equal to the argument name `n`
-def f(n: i32) -> Annotated[Array[f64, n], Allocatable]:
+m = TypeVar('m')
+def f(n: i32) -> Annotated[Array[f64, m], Allocatable]:
     i: i32
     r: Annotated[Array[f64, n], Allocatable] = empty(n)
     for i in range(n):
