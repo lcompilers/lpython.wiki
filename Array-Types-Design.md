@@ -7,9 +7,9 @@
   * https://peps.python.org/pep-0593/
   * https://docs.python.org/3/library/typing.html#relevant-peps
 
-# Rosetta Stone
+# Survey of Fortran arrays
 
-Examples of Fortran and Python side by side. These examples show all that Fortran allows, and we try to come up the most natural Python equivalent.
+These examples show all that Fortran allows, and we will try to come up the most natural Python equivalent in the next section.
 
 ## Explicit-shape arrays
 
@@ -116,6 +116,103 @@ do kappa = kappa_min, ubound(lam, 1)
 end do
 end subroutine
 ```
+
+### Generalization / Abstraction of Assumed-shape arrays
+
+The assumed-shape arrays are a subset of the following generalization:
+
+```fortran
+subroutine f(r)
+integer, dim :: n
+real(dp), intent(out) :: r(n)
+integer :: n, i
+n = size(r)
+do i = 1, n
+    r(i) = 1.0_dp / i**2
+enddo
+end subroutine
+
+subroutine g(A)
+integer, dim :: m, n
+real(dp), intent(in) :: A(m, n)
+...
+end subroutine
+
+subroutine print_eigenvalues(kappa_min, lam)
+integer, dim :: n
+integer, intent(in) :: kappa_min
+real(dp), intent(in) :: lam(kappa_min:n)
+
+integer :: kappa
+do kappa = kappa_min, ubound(lam, 1)
+    print *, kappa, lam(kappa)
+end do
+end subroutine
+```
+
+The `dim :: n` variable means "infer `n` at runtime from the actual size of the array that gets passed in". The assumed-shape array `A(:,:,:)` becomes a syntactic sugar to `dim :: l, m, n; A(l,m,n)`, all three dimensions are different. However, one can declare them to be the same as follows:
+```fortran
+subroutine g(A)
+integer, dim :: l, m, n
+real(dp), intent(in) :: A(l, m, n)
+...
+end subroutine
+```
+
+Furthermore, one can use the `dim` parameter in an expression such as:
+```fortran
+function f(A) result(r)
+integer, dim :: n
+real(dp), intent(in) :: A(n, n)
+real(dp), r(n**2)
+...
+end subroutine
+```
+
+At the ASR level, there should be an explicit expression for how to compute `n` at runtime, so the above case is a syntactic sugar for:
+
+```fortran
+function f(A) result(r)
+integer, dim :: n = size(A,1)
+real(dp), intent(in) :: A(n, n)
+real(dp), r(n**2)
+...
+end subroutine
+```
+
+One can do more complicated examples, such as:
+
+```fortran
+function f(A) result(r)
+integer, dim :: n = (size(A,1)-1)/2
+real(dp), intent(in) :: A(2*n+1, n**2)
+real(dp), r(n**2)
+...
+end subroutine
+```
+
+The compiler would check (if bounds checking is enabled) at runtime that the actual size of the array agrees with the computed `n`. For example `A(5, 4)` (`n=2`) and `A(7, 9)` (`n=3`) will pass, but `A(4, 1)` will fail, because `n=(size(A,1)-1)/2 = (4-1)/2 = 3/2 = 1`, but `A(2*n+1, n**2) = A(3, 1)` which is different to `A(4, 1)`, so the array size is incompatible with the specification. One could use any runtime expression, including a user defined function:
+
+```fortran
+function f(A) result(r)
+integer, dim :: n = get_dimension_parameter(A)
+real(dp), intent(in) :: A(2*n+1, n**2)
+real(dp), r(n**2)
+...
+end subroutine
+
+real(dp) pure function get_dimension_parameter(A) result(n)
+real(dp), intent(in) :: A(:,:)
+n = (size(A,1)-1)/2
+end function
+```
+
+You can use `n` inside the function just like any other variable.
+
+At the ASR level, it seems we can thus always define lower and upper bound of an array as an expression. That expression can contain
+pure (user or intrinsic) function calls, arguments of the function, as well as the internal `integer, dim` variables. The `integer, dim` variable in the local symbol will always have an initializer expression, to know how to compute it at runtime. The frontend can infer this initializer in many common simpler cases (but perhaps not all), and the user can always specify it explicitly.
+
+# Rosetta Stone
 
 # Open questions
 
