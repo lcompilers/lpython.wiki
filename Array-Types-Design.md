@@ -13,6 +13,8 @@ These examples show all that Fortran allows, and we will try to come up the most
 
 ## Explicit-shape arrays
 
+These arrays do not need an array descriptor, their lower and upper bound is always passed in as arguments (or implicitly 1 for lower bound), and they are always contiguous, so we know all information about these.
+
 ### Default lower bound
 
 ```fortran
@@ -66,6 +68,8 @@ end subroutine
 ```
 
 ## Assumed-shape arrays
+
+These arrays do need an array descriptor, their lower and upper bound as well as strides are passed in at runtime as part of the array (descriptor).
 
 ### Default lower bounds
 
