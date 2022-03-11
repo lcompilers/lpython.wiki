@@ -436,6 +436,50 @@ x: Array[f64, L(5)]
 x = f(5)
 ```
 
+### F3
+
+Fortran:
+```fortran
+function f(n) result(r)
+integer, intent(in) :: n
+real(dp), allocatable :: r(n)
+integer :: i
+do i = 1, n
+    r(i) = 1.0_dp / i**2
+enddo
+end subroutine
+
+
+real(dp) :: x(5)
+x = f(5)
+real(dp), allocatable :: y(:)
+y = f(5)
+deallocate(y)
+allocate(y(10))
+y = 1
+```
+
+Python:
+```python
+from ltypes import i32, f64, IntentOut, Allocatable, deallocate
+from typing import TypeVar, Annotated, Array, Literal as L
+n = TypeVar('n') # `n` will be equal to the argument name `n`
+def f(n: i32) -> Annotated[Array[f64, n], Allocatable]:
+    i: i32
+    r: Annotated[Array[f64, n], Allocatable] = empty(n)
+    for i in range(n):
+        r[i] = 1 / i**2
+    return r
+
+x: Array[f64, L(5)]
+x = f(5)
+N = TypeVar('N')
+y: Annotated[Array[f64, N], Allocatable]
+y = f(5)
+del y
+y = empty(10)
+```
+
 # Open questions
 
 * How to design Python syntax / typing for arguments and local arrays (`allocatable` attribute)
