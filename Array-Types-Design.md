@@ -1,0 +1,31 @@
+# Requirements
+
+* We need to be able to represent roughly what Fortran allows, as it is know that the Fortran design allows compilers to deliver excellent performance. However we can go beyond Fortran and try to simplify / abstract some of the concepts, but we need to do at least what Fortran does.
+
+* We should follow Python's canonical approach where possible, using Python's typing and be consistent with the following documents:
+  * https://peps.python.org/pep-0646/
+  * https://peps.python.org/pep-0593/
+  * https://docs.python.org/3/library/typing.html#relevant-peps
+
+# Rosetta Stone
+
+Examples of Fortran and Python side by side. These examples show all that Fortran allows, and we try to come up the most natural Python equivalent.
+
+## Explicit-shape arrays
+
+```fortran
+subroutine f(n, r)
+integer, intent(in) :: n
+real(dp), intent(out) :: r(n)
+integer :: i
+do i = 1, n
+    r(i) = 1.0_dp / i**2
+enddo
+end subroutine
+
+subroutine g(m, n, A)
+integer, intent(in) :: m, n
+real(dp), intent(in) :: A(m, n)
+...
+end subroutine
+```
