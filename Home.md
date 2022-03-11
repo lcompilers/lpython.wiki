@@ -5,3 +5,7 @@ Welcome to the lpython wiki!
 ## 2022
 
 [[GSoC 2022 Ideas]]
+
+# LPython Design
+
+[[Array Types Design]]
