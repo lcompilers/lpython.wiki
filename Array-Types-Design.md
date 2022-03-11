@@ -85,7 +85,7 @@ real(dp), intent(in) :: A(:, :)
 end subroutine
 ```
 
-These are equivalent to:
+These are a shortcut to:
 
 ```fortran
 subroutine f(r)
