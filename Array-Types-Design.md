@@ -48,6 +48,21 @@ real(dp), intent(in) :: A(:, :)
 end subroutine
 ```
 
+## Explicit-shape arrays custom lower bounds
+
+```fortran
+subroutine print_eigenvalues(kappa_min, kappa_max, lam)
+integer, intent(in) :: kappa_min, kappa_max
+real(dp), intent(in) :: lam(kappa_min:kappa_max)
+
+integer :: kappa
+do kappa = kappa_min, ubound(lam, 1)
+    print *, kappa, lam(kappa)
+end do
+end subroutine
+```
+
+
 ## Assumed-shape arrays custom lower bounds
 
 ```fortran
