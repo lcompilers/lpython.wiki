@@ -215,8 +215,43 @@ end function
 
 You can use `n` inside the function just like any other variable.
 
+Note that the dimension parameter `n` can be any number that is inferred from the `shape(A)`, and the actual dimensions are constructed using it. Few more examples:
+```fortran
+function f(A) result(r)
+integer, dim :: n = size(A,1)
+real(dp), intent(in) :: A(1:n, 1:n)
+real(dp), r(n**2)
+...
+end subroutine
+
+function g(A) result(r)
+integer, dim :: n = size(A,1)
+real(dp), intent(in) :: A(0:n-1, 0:n-1)
+real(dp), r(n**2)
+...
+end subroutine
+
+function h(n0, A) result(r)
+integer, dim :: n = size(A,1)
+integer, intent(in) :: n0
+real(dp), intent(in) :: A(n0:n+n0-1, n0:n+n0-1)
+real(dp), r(n**2)
+...
+end subroutine
+
+function h2(n0, A) result(r)
+integer, dim :: nupper = size(A,1)+n0-1
+integer, intent(in) :: n0
+real(dp), intent(in) :: A(n0:nupper, n0:nupper)
+real(dp), r(n**2)
+...
+end subroutine
+```
+
+#### ASR Design
+
 At the ASR level, it seems we can thus always define lower and upper bound of an array as an expression. That expression can contain
-pure (user or intrinsic) function calls, arguments of the function, as well as the internal `integer, dim` variables. The `integer, dim` variable in the local symbol will always have an initializer expression, to know how to compute it at runtime. The frontend can infer this initializer in many common simpler cases (but perhaps not all), and the user can always specify it explicitly.
+pure (user or intrinsic) function calls, arguments of the function, as well as the internal `integer, dim` variables. The `integer, dim` variable in the local symbol will always have an initializer expression, to know how to compute it at runtime (this initializer can only contain `size` and `shape` intrinsic, not `lower/upper_bound`, as those are not yet determined). The frontend can infer this initializer in many common simpler cases (but perhaps not all), and the user can always specify it explicitly.
 
 # Rosetta Stone
 
