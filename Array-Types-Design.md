@@ -375,6 +375,29 @@ real :: r(2*N)
 end function
 ```
 
+## Fortran examples
+
+Fortran:
+```fortran
+subroutine f(n, r)
+integer, intent(in) :: n
+real(dp), intent(out) :: r(n)
+integer :: i
+do i = 1, n
+    r(i) = 1.0_dp / i**2
+enddo
+end subroutine
+```
+
+Python:
+```python
+IntentOut = ...
+n = TypeVar('n') # `n` will be equal to the argument name `n`
+def f(n: i32, r: Annotated[Array[f64, n], IntentOut]):
+    i: i32
+    for i in range(n):
+        r[i] = 1 / i**2
+```
 
 # Open questions
 
