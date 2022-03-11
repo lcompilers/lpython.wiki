@@ -30,6 +30,24 @@ real(dp), intent(in) :: A(m, n)
 end subroutine
 ```
 
+## Assumed-shape arrays default lower bounds
+
+```fortran
+subroutine f(r)
+real(dp), intent(out) :: r(:)
+integer :: n, i
+n = size(r)
+do i = 1, n
+    r(i) = 1.0_dp / i**2
+enddo
+end subroutine
+
+subroutine g(A)
+real(dp), intent(in) :: A(:, :)
+...
+end subroutine
+```
+
 ## Assumed-shape arrays custom lower bounds
 
 ```fortran
