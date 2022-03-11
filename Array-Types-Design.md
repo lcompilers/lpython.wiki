@@ -268,10 +268,8 @@ In this section we will do all examples from the PEP
 
 ```python
 from typing import NewType
-
 Height = NewType('Height', int)
 Width = NewType('Width', int)
-
 x: Array[float, Height, Width] = Array()
 ```
 
@@ -281,6 +279,18 @@ Corresponds to:
 integer, dim :: height, width
 real, allocatable :: x(height, width)
 x = array() ! It will allocate `x` to some shape, and `height`, `weight` will contain the dimensions
+```
+
+## 2
+
+```python
+from typing import Literal as L
+x: Array[float, L[480], L[640]] = Array()
+```
+
+```fortran
+real :: x(480, 640)
+x = array()
 ```
 
 # Open questions
