@@ -29,3 +29,10 @@ real(dp), intent(in) :: A(m, n)
 ...
 end subroutine
 ```
+
+
+# Open questions
+
+* How to design Python syntax / typing
+* How to design ASR in the most natural and abstract way
+* Should ASR allow custom lower bounds?
