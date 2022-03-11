@@ -248,6 +248,9 @@ real(dp), r(n**2)
 end subroutine
 ```
 
+
+When an array is passed to the subroutine, the lower/upper bounds are remapped: the new lower bound is determined from the declaration, and then the upper bound is computed so that the array has the same size (and shape); from the new upper bound, the `integer, dim` parameter is computed (if present) and the array declaration is "bounds checked" to ensure the passed in array size is consistent with the declaration by checking each dimension of the passed in array with the computed runtime dimension in the declaration.
+
 #### ASR Design
 
 At the ASR level, it seems we can thus always define lower and upper bound of an array as an expression. That expression can contain
