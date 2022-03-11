@@ -377,6 +377,8 @@ end function
 
 ## Fortran examples
 
+### F1
+
 Fortran:
 ```fortran
 subroutine f(n, r)
@@ -391,13 +393,40 @@ end subroutine
 
 Python:
 ```python
-from ltypes import IntentOut
+from ltypes import i32, f64, IntentOut
 from typing import TypeVar, Annotated, Array
 n = TypeVar('n') # `n` will be equal to the argument name `n`
 def f(n: i32, r: Annotated[Array[f64, n], IntentOut]):
     i: i32
     for i in range(n):
         r[i] = 1 / i**2
+```
+
+### F2
+
+Fortran:
+```fortran
+function f(n) result(r)
+integer, intent(in) :: n
+real(dp) :: r(n)
+integer :: i
+do i = 1, n
+    r(i) = 1.0_dp / i**2
+enddo
+end subroutine
+```
+
+Python:
+```python
+from ltypes import i32, f64, IntentOut
+from typing import TypeVar, Annotated, Array
+n = TypeVar('n') # `n` will be equal to the argument name `n`
+def f(n: i32) -> Array[f64, n]:
+    i: i32
+    r: Array[f64, n] = empty(n)
+    for i in range(n):
+        r[i] = 1 / i**2
+    return r
 ```
 
 # Open questions
