@@ -391,7 +391,8 @@ end subroutine
 
 Python:
 ```python
-IntentOut = ...
+from ltypes import IntentOut
+from typing import TypeVar, Annotated, Array
 n = TypeVar('n') # `n` will be equal to the argument name `n`
 def f(n: i32, r: Annotated[Array[f64, n], IntentOut]):
     i: i32
