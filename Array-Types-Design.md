@@ -532,7 +532,7 @@ B: Annotated[Array[f32, k, m], Allocatable]
 C: Annotated[Array[f32, n, m], Allocatable]
 A = np.loadtxt("A.txt")
 B = np.loadtxt("B.txt")
-C = np.dot(A,B)
+C = np.matmul(A,B)
 ```
 
 # Open questions
