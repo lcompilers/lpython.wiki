@@ -509,6 +509,32 @@ del y
 y = empty(10)
 ```
 
+### F4
+
+Note: here the variables `n`, `k` obtain their values when `A` is assigned out of the function. Then variable `m` is assigned in the next call, and variable `k` is checked that it is consistent with A and B.
+
+Fortran:
+```fortran
+integer, dim :: n, k, m
+real, allocatable :: A(n, k), B(k, m), C(n, m)
+call loadtxt("A.txt", A)
+call loadtxt("B.txt", B)
+C = matmul(A, B)
+```
+
+Python:
+```python
+n = TypeVar('n')
+k = TypeVar('k')
+m = TypeVar('m')
+A: Annotated[Array[f32, n, k], Allocatable]
+B: Annotated[Array[f32, k, m], Allocatable]
+C: Annotated[Array[f32, n, m], Allocatable]
+A = np.loadtxt("A.txt")
+B = np.loadtxt("B.txt")
+C = np.dot(A,B)
+```
+
 # Open questions
 
 * How to design Python syntax / typing for arguments and local arrays (`allocatable` attribute)
