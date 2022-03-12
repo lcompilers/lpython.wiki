@@ -273,12 +273,11 @@ n = 5
 allocate(H(5,5)) ! ok
 ```
 At the point of calling "allocate", the `dim` variable `n` must be the size of the array being allocated. The easiest to assure that is to
-use the variable `n` itself exactly as in the declaration.
+use the variable `n` itself exactly as in the declaration. Also, every time we read `n`, the Debug time check will ensure that `n == size(H,1)` and `n == size(H,2)`. So we can assign to it, but we need to call `allocate` before we can use `n`.
 
-However this has issues if we want to use another variable to allocate `H`. We would need to set `n` explicitly. That seems unfortunate.
+However this has issues if we want to use another variable to allocate `H`. We would need to set `n` explicitly beforehand. That seems unfortunate, but presumably that would only be in a minority of cases.
 
-The alternative design is that `dim :: n` cannot be used as a local variable. However that is unfortunate inside subroutines where it would be natural. And for local variables it would require a duplication of `n`, one for declaration, another one for the allocate statement.
-
+The alternative design is that `dim :: n` cannot be used as a local variable. However that is unfortunate inside subroutines where it would be natural. And for local variables it would require a duplication of `n`, one for declaration, another one for the allocate statement. It seems it would make things compact if we allow `n` to be used as a local variable.
 
 #### ASR Design
 
