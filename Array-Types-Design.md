@@ -390,6 +390,7 @@ end function
 
 Python:
 ```python
+N = TypeVar("N")
 def repeat_each_element(x: Array[N]) -> Array[Mul[2, N]]: ...
 ```
 
@@ -534,6 +535,58 @@ A = np.loadtxt("A.txt")
 B = np.loadtxt("B.txt")
 C = np.matmul(A,B)
 ```
+
+### F5
+
+Returning arrays whose size is the same as an input array.
+Fortran:
+```fortran
+function sqrt2(x) result(y)     
+real, intent(in) :: x(:)     
+real :: y(size(x))     
+y = sqrt(x)     
+end function
+```
+Python:
+```python
+from ltypes import f32
+from typing import TypeVar, Array
+from numpy import size, sqrt
+n = TypeVar('n')
+def sqrt2(x: Array[f32, n]) -> Array[f32, n]:
+    return sqrt(x)
+```
+
+The other option is to return an allocatable array, but that approach is usually not recommended, because it might be slower:
+Fortran:
+```fortran
+function sqrt2(x) result(y)     
+real, intent(in) :: x(:)     
+real, allocatable :: y(:)     
+y = sqrt(x)     
+end function
+```
+Python:
+```python
+from ltypes import f32
+from typing import TypeVar, Array, Annotated, Allocatable
+from numpy import size, sqrt
+n = TypeVar('n')
+m = TypeVar('m')
+def sqrt2(x: Array[f32, n]) -> Annotated[Array[f32, m], Allocatable]:
+    return sqrt(x)
+```
+
+Note: the allocatable Fortran version using our "extension" would look like:
+```fortran
+function sqrt2(x) result(y)
+integer, dim :: n = size(x), m     
+real, intent(in) :: x(n)     
+real, allocatable :: y(m)     
+y = sqrt(x)     
+end function
+```
+
 
 # Open questions
 
