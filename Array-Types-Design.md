@@ -539,11 +539,21 @@ C = np.matmul(A,B)
 ### F5
 
 Returning arrays whose size is the same as an input array.
-Fortran:
+
+Standard Fortran:
 ```fortran
 function sqrt2(x) result(y)     
 real, intent(in) :: x(:)     
 real :: y(size(x))     
+y = sqrt(x)     
+end function
+```
+Our extension:
+```fortran
+function sqrt2(x) result(y)
+integer, dim :: n = size(x)
+real, intent(in) :: x(n)     
+real :: y(n)     
 y = sqrt(x)     
 end function
 ```
@@ -558,11 +568,21 @@ def sqrt2(x: Array[f32, n]) -> Array[f32, n]:
 ```
 
 The other option is to return an allocatable array, but that approach is usually not recommended, because it might be slower:
-Fortran:
+
+Standard Fortran:
 ```fortran
 function sqrt2(x) result(y)     
 real, intent(in) :: x(:)     
 real, allocatable :: y(:)     
+y = sqrt(x)     
+end function
+```
+Our extension:
+```fortran
+function sqrt2(x) result(y)
+integer, dim :: n = size(x), m     
+real, intent(in) :: x(n)     
+real, allocatable :: y(m)     
 y = sqrt(x)     
 end function
 ```
@@ -575,16 +595,6 @@ n = TypeVar('n')
 m = TypeVar('m')
 def sqrt2(x: Array[f32, n]) -> Annotated[Array[f32, m], Allocatable]:
     return sqrt(x)
-```
-
-Note: the allocatable Fortran version using our "extension" would look like:
-```fortran
-function sqrt2(x) result(y)
-integer, dim :: n = size(x), m     
-real, intent(in) :: x(n)     
-real, allocatable :: y(m)     
-y = sqrt(x)     
-end function
 ```
 
 
