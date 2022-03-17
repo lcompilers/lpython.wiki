@@ -600,11 +600,11 @@ def sqrt2(x: Array[f32, n]) -> Annotated[Array[f32, m], Allocatable]:
 
 # FAQ
 
-Q: How to design Python syntax / typing for arguments and local arrays (`allocatable` attribute)
-A: `Annotated[Array[f64, n], Allocated]`, where `n = TypeVar("n")` can be the same name as an argument, in which case it will be reused
+**Q**: How to design Python syntax / typing for arguments and local arrays (`allocatable` attribute)  
+**A**: `Annotated[Array[f64, n], Allocated]`, where `n = TypeVar("n")` can be the same name as an argument, in which case it will be reused
 
-Q: How to design ASR in the most natural and abstract way
-A: https://gitlab.com/lfortran/lfortran/-/issues/666
+**Q**: How to design ASR in the most natural and abstract way  
+**A**: https://gitlab.com/lfortran/lfortran/-/issues/666
 
-Q: Should ASR allow custom lower bounds?
-A: For now it should, but we can later remove it if needed (https://gitlab.com/lfortran/lfortran/-/issues/666)
+**Q**: Should ASR allow custom lower bounds?  
+**A**: For now it should, but we can later remove it if needed (https://gitlab.com/lfortran/lfortran/-/issues/666)
