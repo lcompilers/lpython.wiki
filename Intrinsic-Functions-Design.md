@@ -39,3 +39,11 @@ The requirements on ASR passes and backends is that:
 * Each frontend language then has its own functions, such as string formatting functions (Python and Fortran has different string formatting)
 
 We might later convert even BinOp, BoolOp, StrOp into just function calls like any other intrinsic functions, but those should be done at the end, once the design is implemented, so that we can ensure the performance is the same. For now we will implement the above design for other functions first, and we get to these fundamental operations like integer arithmetic at the very end.
+
+# Ideas
+
+Some ideas:
+
+* For the common functions `len`, `size` (interface), `flipsign`, `fma` (implementation) we can maintain them as ASR code (pretty printed) in libasr itself. Then libasr will have printers of ASR to the surface languages (Python, Fortran, ...), so we simply generate all the code for `len`, `size`, `flipsign`, ... into LPython and LFortran from libasr's ASR "reference" implementation. To update it, one can update the Python code via LPython, or Fortran code via LFortran, get new ASR and commit to libasr. As we sync libasr across LPython/LFortran, we simply regenerate this part of the runtime library. This approach would apply to all functions for which libasr must have special knowledge, that is, it needs these functions either in the LLVM or other backends (`len`, `flipsign`), or in the ASR passes (`flipsign`).
+
+* The functions that are unique to each frontend (such as string formatting) would simply only be maintained by that frontend. Libasr would not have any special knowledge of these (besides being intrinsic).
