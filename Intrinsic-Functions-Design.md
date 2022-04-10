@@ -26,6 +26,12 @@ We will have hundreds of such optimizations like `flipsign`, there is no upper b
 
 I think the number of intrinsic functions that are "Interface" only is limited.
 
+See also the LFortran initial brainstorming for the compile time handling of intrinsic functions like `sin` and the current implementation in LFortran and LPython:
+
+* https://gitlab.com/lfortran/lfortran/-/wikis/Intrinsic-Functions
+* https://gitlab.com/lfortran/lfortran/-/blob/f0a924432ca1a4a83474ac11a4d13bdd2365e17a/src/lfortran/semantics/comptime_eval.h#L41
+* https://github.com/lcompilers/lpython/blob/1d7ba2e6de540c7a5a926fe70ae3a32c88adcfd0/src/lpython/semantics/python_comptime_eval.h#L31
+
 # Requirements
 
 The requirements on ASR passes and backends is that:
