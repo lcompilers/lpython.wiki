@@ -9,3 +9,5 @@ Welcome to the lpython wiki!
 # LPython Design
 
 [[Array Types Design]]
+
+[[Intrinsic Functions Design]]
