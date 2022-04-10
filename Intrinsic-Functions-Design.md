@@ -1,3 +1,5 @@
+# Current Status and Background
+
 Currently both LPython and LFortran has intrinsic functions of two types:
 
 * an actual language intrinsic function such as `chr` or `len` in Python and `modulo` or `sin` in Fortran
@@ -23,3 +25,12 @@ And then the backend can optionally provide a very efficient implementation:
 We will have hundreds of such optimizations like `flipsign`, there is no upper bound on how many we can do. However, they all have an implementation, so if the backend doesn't want to implement them, it can just use the implementation and compile them like any other user function.
 
 I think the number of intrinsic functions that are "Interface" only is limited.
+
+# Requirements
+
+The requirements on ASR passes and backends is that:
+
+* they must be able to quickly identify a given function; probably using an integer ID that is unique
+* there shouldn't be an overhead over representing such operation in ASR directly such as currently `BinOp`: https://github.com/lcompilers/lpython/blob/1d7ba2e6de540c7a5a926fe70ae3a32c88adcfd0/grammar/ASR.asdl#L205
+
+We might later convert even BinOp, BoolOp, StrOp into just function calls like any other intrinsic functions, but those should be done at the end, once the design is implemented, so that we can ensure the performance is the same. For now we will implement the above design for other functions first, and we get to these fundamental operations like integer arithmetic at the very end.
