@@ -1,0 +1,25 @@
+Currently both LPython and LFortran has intrinsic functions of two types:
+
+* an actual language intrinsic function such as `chr` or `len` in Python and `modulo` or `sin` in Fortran
+* functions that are not directly called by the user, but are still intrinsic, inserted by the frontend (AST to ASR pass) into ASR, an example is the string formatting `%` operator in Python, or `format` in Fortran. You can think of these a auxiliary functions that help the frontend represent certain operations, but from the ASR and backend perspectives they just behave like intrinsic functions.
+
+They are all implemented in the runtime library in `src/runtime` as either Python or Fortran source code. There are either just interfaces, or have an implementation:
+
+* Interface only: those are functions that must be implemented by the backends, they cannot be implemented in the language itself. Examples are: `len`, `size`, `ubound`; as well as operations like bitwise integer operations, and even arithmetic operations (such as plus as in `1+1`, minus, multiply, power, etc).
+* Implementation: functions that can be implemented in the frontend language, or more specifically, they can be implemented using other ASR operations. These are the vast majority of functions, such as trigonometric functions (`sin`, `cos`, ...) and other mathematical functions, file operations, string formatting and manipulation, even things like modulo or floor. These functions are implemented either directly, or via calling into C, but in both cases they are implemented in ASR and the backends can treat them like any other function.
+
+A special case of the "Implementation" intrinsic functions are functions like `flipsign` which is an intrinsic function, inserted by an optimization pass to represent a certain operation:
+
+* https://gitlab.com/lfortran/lfortran/-/blob/f0a924432ca1a4a83474ac11a4d13bdd2365e17a/src/runtime/builtin/lfortran_intrinsic_optimization.f90#L21
+* https://github.com/lcompilers/lpython/blob/1d7ba2e6de540c7a5a926fe70ae3a32c88adcfd0/src/libasr/pass/flip_sign.cpp#L102
+* https://github.com/lcompilers/lpython/blob/1d7ba2e6de540c7a5a926fe70ae3a32c88adcfd0/src/libasr/pass/pass_utils.cpp#L348
+
+And then the backend can optionally provide a very efficient implementation:
+
+* https://github.com/lcompilers/lpython/blob/1d7ba2e6de540c7a5a926fe70ae3a32c88adcfd0/src/libasr/codegen/asr_to_llvm.cpp#L3980
+* https://github.com/lcompilers/lpython/blob/1d7ba2e6de540c7a5a926fe70ae3a32c88adcfd0/src/libasr/codegen/asr_to_llvm.cpp#L4028
+* https://github.com/lcompilers/lpython/blob/1d7ba2e6de540c7a5a926fe70ae3a32c88adcfd0/src/libasr/codegen/asr_to_llvm.cpp#L4110
+
+We will have hundreds of such optimizations like `flipsign`, there is no upper bound on how many we can do. However, they all have an implementation, so if the backend doesn't want to implement them, it can just use the implementation and compile them like any other user function.
+
+I think the number of intrinsic functions that are "Interface" only is limited.
