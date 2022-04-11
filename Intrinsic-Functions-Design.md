@@ -104,7 +104,9 @@ Possibly: `any`, `all`, `merge`
 
 ### List
 
-`allocate`, `deallocate`, `append`, indexing/slicing, `len`, remove_item
+`allocate`, `deallocate`, `append`, indexing/slicing, `len`, remove_item, extend
+
+Note: find can be implemented as a library function
 
 ### Tuple
 
