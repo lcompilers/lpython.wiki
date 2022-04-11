@@ -58,33 +58,35 @@ Some ideas:
 
 For intrinsic functions that cannot be implemented in the frontend language, such as `len`, `size`, `reshape`, `list.append()`, `ubound`, as well as `+`, `-`, `*`, etc. would be implemented in ASR itself. Then we can remove the `lfortran/lpython_builtin` module; ASR becomes 100% self sufficient. It will not require any runtime library. The backends might choose to implement some functionality using a runtime library specific to the backend, but that's a separate issue (say a complex multiplication can be implemented as a C function, but that cannot be done at the ASR level, as the C function requires access to the "internals" of the complex number, which at the ASR level is an "opaque" intrinsic type).
 
-Let us list all such intrinsic "operations". Divided by type:
+Let us list all such intrinsic "operations". 
 
-## Integer
+## Based on type
+
+### Integer
 
 +, -, *, /, **, bit and, bit or, bit xor, <<, >> 
 
-## Real
+### Real
 
 +, -, *, /, **
 
-## Complex
+### Complex
 
 +, -, *, /, **, %re, %im
 
 creating a complex number from two reals (as runtime variables)
 
-## Logical
+### Logical
 
 and, or, xor
 
-## String/Character
+### String/Character
 
 `len`, string concatenation, string indexing, allocate, deallocate
 
 Note: "string repeat" can be implemented using the above intrinsic operations.
 
-## Array
+### Array
 
 `size`, `shape`, `reshape`, indexing/slicing, `ubound`, `lbound`
 
@@ -92,18 +94,26 @@ array operations: +, -, *, /, ** (and "%re, %im" for complex arrays, "bit and, b
 
 `allocate`, `deallocate`
 
-## List
+### List
 
 `allocate`, `deallocate`, `append`, indexing/slicing, `len`
 
-## Tuple
+### Tuple
 
 `len`, indexing/slicing
 
-## Dict
+### Dict
 
 add_item, remove_item_at_index, `len`, indexing
 
-## Set
+### Set
 
 add_item, remove_item, `len`
+
+## Other (any type)
+
+* `allocate`
+* `deallocate`
+* `move_alloc` (possibly can be lumped with `allocate`)
+* `allocated`
+* `present`
