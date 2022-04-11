@@ -90,6 +90,8 @@ and, or, xor
 
 Note: "string repeat" can be implemented using the above intrinsic operations.
 
+Note: uppercase/lowercase could be handled by casting character to int and implemented in a library. However perhaps it depends on the kind of character. If it is unicode it might be more tricky. Still it probably can be handled somehow in a library.
+
 ### Array
 
 `size`, `shape`, `reshape`, indexing/slicing, `ubound`, `lbound`
