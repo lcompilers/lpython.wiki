@@ -66,9 +66,13 @@ Let us list all such intrinsic "operations".
 
 +, -, *, /, **, bit and, bit or, bit xor, <<, >> 
 
+Possibly: `popcnt`
+
 ### Real
 
 +, -, *, /, **
+
+Possibly: `nearest`
 
 ### Complex
 
@@ -94,6 +98,8 @@ array operations: +, -, *, /, ** (and "%re, %im" for complex arrays, "bit and, b
 
 `allocate`, `deallocate`
 
+Possibly: `any`, `all`, `merge`
+
 ### List
 
 `allocate`, `deallocate`, `append`, indexing/slicing, `len`
@@ -117,3 +123,5 @@ add_item, remove_item, `len`
 * `move_alloc` (possibly can be lumped with `allocate`)
 * `allocated`
 * `present`
+* `transfer`
+* `c_loc`
