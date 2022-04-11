@@ -57,3 +57,37 @@ Some ideas:
 # Proposal for "Interface/Builtin" Intrinsics
 
 For intrinsic functions that cannot be implemented in the frontend language, such as `len`, `size`, `reshape`, `list.append()`, `ubound`, as well as `+`, `-`, `*`, etc. would be implemented in ASR itself. Then we can remove the `lfortran/lpython_builtin` module; ASR becomes 100% self sufficient. It will not require any runtime library. The backends might choose to implement some functionality using a runtime library specific to the backend, but that's a separate issue (say a complex multiplication can be implemented as a C function, but that cannot be done at the ASR level, as the C function requires access to the "internals" of the complex number, which at the ASR level is an "opaque" intrinsic type).
+
+Let us list all such intrinsic "operations". Divided by type:
+
+## Integer
+
++, -, *, /, **, bit and, bit or, bit xor, <<, >> 
+
+## Real
+
++, -, *, /, **
+
+## Complex
+
++, -, *, /, **, %re, %im
+
+## Logical
+
+and, or, xor
+
+## String/Character
+
+`len`, string concatenation, string indexing, allocate, deallocate
+
+Note: "string repeat" can be implemented using the above intrinsic operations.
+
+## Array
+
+## List
+
+## Tuple
+
+## Dict
+
+## Set
