@@ -124,4 +124,4 @@ add_item, remove_item, `len`
 * `allocated`
 * `present`
 * `transfer`
-* `c_loc`
+* `c_loc`, `c_associated`, `c_f_pointer`, `c_funloc`, `c_sizeof`, `C_F_PROCPOINTER`
