@@ -84,10 +84,22 @@ Note: "string repeat" can be implemented using the above intrinsic operations.
 
 ## Array
 
+`size`, `shape`, `reshape`, indexing/slicing, array operations: +, -, *, /, ** (and "%re, %im" for complex arrays, "bit and, bit or, bit xor, <<, >>" for integer arrays, and "and, or, xor" for logical arrays) --- possibly these operations can be represented using the operators on the basic types that could accept arrays (of exactly the same shape, type and kind) as well.
+
+`allocate`, `deallocate`
+
 ## List
+
+`allocate`, `deallocate`, `append`, indexing/slicing, `len`
 
 ## Tuple
 
+`len`, indexing/slicing
+
 ## Dict
 
+add_item, remove_item_at_index, `len`, indexing
+
 ## Set
+
+add_item, remove_item, `len`
