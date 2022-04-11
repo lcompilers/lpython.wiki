@@ -72,6 +72,8 @@ Let us list all such intrinsic "operations". Divided by type:
 
 +, -, *, /, **, %re, %im
 
+creating a complex number from two reals (as runtime variables)
+
 ## Logical
 
 and, or, xor
