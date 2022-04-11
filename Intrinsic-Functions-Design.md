@@ -102,7 +102,7 @@ Possibly: `any`, `all`, `merge`
 
 ### List
 
-`allocate`, `deallocate`, `append`, indexing/slicing, `len`
+`allocate`, `deallocate`, `append`, indexing/slicing, `len`, remove_item
 
 ### Tuple
 
