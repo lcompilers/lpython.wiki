@@ -86,7 +86,7 @@ and, or, xor
 
 ### String/Character
 
-`len`, string concatenation, string indexing, allocate, deallocate
+`len`, string concatenation, string indexing/slicing, allocate, deallocate
 
 Note: "string repeat" can be implemented using the above intrinsic operations.
 
