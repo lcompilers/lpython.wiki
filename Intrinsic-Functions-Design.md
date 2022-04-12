@@ -94,7 +94,9 @@ Note: uppercase/lowercase could be handled by casting character to int and imple
 
 ### Array
 
-`size`, `shape`, `reshape`, indexing/slicing, `ubound`, `lbound`
+`size`, `shape`, `reshape`, indexing/slicing, `ubound`, `lbound`, broadcasting
+
+Possibly: concatenate, insert, [append](https://gitlab.com/lfortran/lfortran/-/issues/680), delete_elements
 
 array operations: +, -, *, /, ** (and "%re, %im" for complex arrays, "bit and, bit or, bit xor, <<, >>" for integer arrays, and "and, or, xor" for logical arrays) --- possibly these operations can be represented using the operators on the basic types that could accept arrays (of exactly the same shape, type and kind) as well.
 
