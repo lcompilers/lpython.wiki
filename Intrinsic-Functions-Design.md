@@ -122,11 +122,7 @@ add_item, remove_item, `len`, operations: -, |, &, ^
 
 ## Other (any type)
 
-* `allocate`
-* `deallocate`
-* `move_alloc` (possibly can be lumped with `allocate`)
-* `allocated`
-* `present`
-* `transfer`
+* Allocatables: `allocate`, `deallocate`, `move_alloc` (possibly can be lumped with `allocate`), `allocated`
+* Optional arguments: `present`
+* Conversion between types: `Cast` (former `ImplicitCast`), `transfer`
 * C interoperation: `c_loc`, `c_associated`, `c_f_pointer`, `c_funloc`, `c_sizeof`, `C_F_PROCPOINTER`
-* conversions between types, generally handled by the `Cast` ASR node (`ImplicitCast`).
