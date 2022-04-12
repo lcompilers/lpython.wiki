@@ -82,7 +82,7 @@ creating a complex number from two reals (as runtime variables)
 
 ### Logical
 
-and, or, xor
+and, or, xor, not
 
 ### String/Character
 
