@@ -104,7 +104,7 @@ Possibly: `any`, `all`, `merge`
 
 ### List
 
-`allocate`, `deallocate`, `append`, indexing/slicing, `len`, remove_item, extend
+`allocate`, `deallocate`, `append`, indexing/slicing, `len`, remove_item, extend, insert
 
 Note: find can be implemented as a library function
 
@@ -118,7 +118,7 @@ add_item, remove_item_at_index, `len`, indexing
 
 ### Set
 
-add_item, remove_item, `len`
+add_item, remove_item, `len`, operations: -, |, &, ^
 
 ## Other (any type)
 
