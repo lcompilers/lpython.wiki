@@ -1,3 +1,5 @@
+# Install
+
 How to get Clojure working (works on Apple M1 also):
 Install [Leiningen](https://leiningen.org/):
 ```
@@ -33,3 +35,9 @@ Ran 1 tests containing 1 assertions.
 1 failures, 0 errors.
 Tests failed.
 ```
+
+# Documentation
+
+* https://github.com/technomancy/leiningen/blob/stable/doc/TUTORIAL.md
+* https://clojure.org/guides
+* https://clojure.org/reference
