@@ -128,3 +128,14 @@ add_item, remove_item, `len`, clear, operations: -, |, &, ^
 * Optional arguments: `present`
 * Conversion between types: `Cast` (former `ImplicitCast`), `transfer`
 * C interoperation: `c_loc`, `c_associated`, `c_f_pointer`, `c_funloc`, `c_sizeof`, `C_F_PROCPOINTER`
+
+# Status
+
+The proposal is being implemented step by step. See: https://gitlab.com/lfortran/lfortran/-/merge_requests/1700
+
+## ASR Requirements
+
+With some experience implementing the proposal, here are the new requirements for ASR that guide its design:
+
+* It contains all basic types (logical, integer, real, complex, string, array, pointer, list, tuple, set, dict, class, derived type)
+* It contains ASR nodes that operate on variables of these basic types; only those operations that require access to the details how a given type is implemented in the backend. Everything else is implemented by the frontend using existing ASR operations.
