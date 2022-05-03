@@ -140,4 +140,5 @@ With some experience implementing the proposal, here are the new requirements fo
 * It contains all basic types (logical, integer, real, complex, string, array, pointer, list, tuple, set, dict, class, derived type)
 * It contains ASR nodes that operate on variables of these basic types; only those operations that require access to the details how a given type is implemented in the backend. Everything else is implemented by the frontend using existing ASR operations.
   * These operations are specific to a type, so we have nodes like: `IntegerBinOp`, `ComplexBinOp`, `StringLen`, `ArraySize`
+  * The binary operations accept two arguments of the same type (`IntegerBinOp` only accepts integers, etc.), and also the same `kind`. Use `Cast` to change kind or type.
   * We try not to split different types to different nodes, even return types, so we have: `ArrayItem` (returns an element), `ArraySection` (returns an array)
