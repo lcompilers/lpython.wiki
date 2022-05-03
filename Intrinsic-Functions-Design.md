@@ -142,3 +142,4 @@ With some experience implementing the proposal, here are the new requirements fo
   * These operations are specific to a type, so we have nodes like: `IntegerBinOp`, `ComplexBinOp`, `StringLen`, `ArraySize`
   * The binary operations accept two arguments of the same type (`IntegerBinOp` only accepts integers, etc.), and also the same `kind`. Use `Cast` to change kind or type.
   * We try not to split different types to different nodes, even return types, so we have: `ArrayItem` (returns an element), `ArraySection` (returns an array)
+* ASR is a self-contained (and complete) small language. You can implement a frontend that does not have any runtime library and it would be a very usable language, has everything one needs to implement more complicated operations.
