@@ -141,6 +141,7 @@ With some experience implementing the proposal, here are the new requirements fo
 * It is as far as possible from the frontend language, while still allowing to transform back into it
 * It is the canonical representation of the language; all semantics figured out and locally available (readily available from each ASR node; no need for some global look ups or extra passes over ASR to figure anything out)
 * Backend can do a single pass over ASR to generate code
+* ASR nodes are implemented in C++ in such a way to allow as fast as possible construction and walking/visiting (necessary for speed of compilation)
 * It contains all basic types (logical, integer, real, complex, string, array, pointer, list, tuple, set, dict, class, derived type)
 * It contains ASR nodes that operate on variables of these basic types; only those operations that require access to the details how a given type is implemented in the backend. Everything else is implemented by the frontend using existing ASR operations.
   * These operations are specific to a type, so we have nodes like: `IntegerBinOp`, `ComplexBinOp`, `StringLen`, `ArraySize`
