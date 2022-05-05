@@ -143,3 +143,10 @@ With some experience implementing the proposal, here are the new requirements fo
   * The binary operations accept two arguments of the same type (`IntegerBinOp` only accepts integers, etc.), and also the same `kind`. Use `Cast` to change kind or type.
   * We try not to split different types to different nodes, even return types, so we have: `ArrayItem` (returns an element), `ArraySection` (returns an array)
 * ASR is a self-contained (and complete) small language. You can implement a frontend that does not have any runtime library and it would be a very usable language, has everything one needs to implement more complicated operations. Or to rephrase it: there is no runtime library from the ASR perspective, the front end can have a "runtime library", but it compiles it and inserts into ASR, so the `libasr` accepts ASR that is self-contained and the backend only has to implement all ASR nodes.
+* Backends (LLVM, C++, WASM) can have their own runtime libraries of helper functions to help them implement some of the ASR features (at runtime), but those are always specific to a backend. For example, the LLVM can have some runtime library functions (implemented in C) that implement some of the string functionality; but the C++ backend might choose to just use `std::string` to implement everything.
+
+Next step from a "minimal design":
+
+* Add to ASR all nodes that are shared across all frontends. That includes all nodes that must be implemented by the backend, but it also includes nodes that could have been implemented in the frontend, such as `StringRepeat`.
+* This "broader scope" can be restated as: each frontend only has to maintain its "runtime library" of functions that are specific to that frontend. If it is shared with another frontend, it can go into ASR itself as a node. In another words: we do not need to maintain a set of ASR functionality/library shared across languages. Everything is either as ASR nodes, or in the frontend (and not shared with other frontends).
+* Whether this broader design makes sense remains to be seen. Currently we only use it for `StringRepeat`.
