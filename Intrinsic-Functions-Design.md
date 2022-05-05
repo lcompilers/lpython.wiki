@@ -137,6 +137,10 @@ The proposal is being implemented step by step. See: https://gitlab.com/lfortran
 
 With some experience implementing the proposal, here are the new requirements for ASR that guide its design:
 
+* ASR is "raised" (not "lowered") from the frontend language; no semantic information was lost.
+* It is as far as possible from the frontend language, while still allowing to transform back into it
+* It is the canonical representation of the language; all semantics figured out and locally available (readily available from each ASR node; no need for some global look ups or extra passes over ASR to figure anything out)
+* Backend can do a single pass over ASR to generate code
 * It contains all basic types (logical, integer, real, complex, string, array, pointer, list, tuple, set, dict, class, derived type)
 * It contains ASR nodes that operate on variables of these basic types; only those operations that require access to the details how a given type is implemented in the backend. Everything else is implemented by the frontend using existing ASR operations.
   * These operations are specific to a type, so we have nodes like: `IntegerBinOp`, `ComplexBinOp`, `StringLen`, `ArraySize`
