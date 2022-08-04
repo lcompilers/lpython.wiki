@@ -76,3 +76,19 @@ Or use reference counting:
 # Reference Counting in LPython
 
 Reference counting (`rcp`) is not implemented yet in LPython. But we plan to implemented roughly along the lines above to allow such use cases. One probably has to put it into the type such as `RCP[i32[3]]` as well as use the `rcp` function to create such a type. For making a copy, either we could do `a = b`, or `a = rcp(b)`.
+
+One could possibly just denote this in the type itself, since LPython should have all the information to know what to do, and for CPython the `rcp()` function is a no-op:
+```python
+>>> src: RCP[i32[3]] = array([1, 2, 3]) # fine
+>>> dst: RCP[i32[3]] = src # fine
+>>> dst[1] = 5 # fine
+>>> src # fine
+```
+The down side of this approach is that it is no longer clear from the RHS what the type should be on the LHS. For this reason, perhaps using `rcp` (once) like this might be a good idea so that the types can always be strictly inferred from the RHS:
+
+```python
+>>> src: RCP[i32[3]] = rcp(array([1, 2, 3])) # fine
+>>> dst: RCP[i32[3]] = src # fine
+>>> dst[1] = 5 # fine
+>>> src # fine
+```
