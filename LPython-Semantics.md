@@ -47,3 +47,32 @@ So if you want to use both `src` and `dest` at the same time in LPython, you hav
 * Use `rcp`
 
 In both cases you have to do this explicitly. Without being explicit, you can only use one at the time, so that the LPython's default "copy" semantics and the CPython's default "rcp" semantics are equivalent.
+
+# Array Example
+
+The same applies to arrays:
+```python
+>>> src: i32[3] = array([1, 2, 3]) # fine
+>>> dst = src # fine
+>>> dst[1] = 5 # fine
+>>> src # error
+```
+You need to either do a copy:
+
+```python
+>>> src: i32[3] = array([1, 2, 3]) # fine
+>>> dst = src[:] # fine
+>>> dst[1] = 5 # fine
+>>> src # fine
+```
+Or use reference counting:
+```python
+>>> src: RCP[i32[3]] = rcp(array([1, 2, 3])) # fine
+>>> dst: RCP[i32[3]] = rcp(src) # fine
+>>> dst[1] = 5 # fine
+>>> src # fine
+```
+
+# Reference Counting in LPython
+
+Reference counting (`rcp`) is not implemented yet in LPython. But we plan to implemented roughly along the lines above to allow such use cases. One probably has to put it into the type such as `RCP[i32[3]]` as well as use the `rcp` function to create such a type. For making a copy, either we could do `a = b`, or `a = rcp(b)`.
