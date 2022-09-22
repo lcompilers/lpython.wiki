@@ -2,8 +2,8 @@
 
 # How to Contribute
 
-You can modify online at https://github.com/lcompilers/lpython/wiki/ASR-Design,
-or you can modify locally using git and push:
+You can modify online at https://github.com/lcompilers/lpython/wiki/ASR-Design
+by pressing the "Edit" button, or you can modify locally using git and push:
 
     git clone git@github.com:lcompilers/lpython.wiki.git
     cd lpython.wiki
