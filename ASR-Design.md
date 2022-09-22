@@ -103,6 +103,10 @@ detailed structure of ASR, such as:
   with C; this can then be used for C interoperability. We can add more abi,
   like GFortran, Python, etc.
 
+* Symbol table: each symbol (such as a variable) is just a pointer to the symbol "declaration" in the symbol table. The symbol table must be scoped to allow variables being declared in different scopes. The backend can thus lookup everything about each symbol, as well as maintain a separate hashtable with backend specific information for each symbol. The alternative design is to duplicate the information from the symbol table into each symbol, but that would make ASR bigger and it would be harder for the backend to figure out if two symbols are the same.
+
+* We try to not duplicate information in ASR, keep it unique (that is, have a symbol table, not duplicate it).
+
 * Within the constrains above, we try to keep ASR as simple and abstract as
   possible. For example we merged Subroutines/Functions into just Functions
   (one less node to implement and worry about in the backends).
@@ -138,6 +142,8 @@ This still leaves many possible design decisions, such as:
 * Should we enforce canonical ASR, and let the frontend always create ASR in
   canonical form
 * How should function signatures be handled (separate type, etc.)
+* How to handle types? Currently types are duplicated / copied for each expression (each expr has a type) and each symbol (in the symbol table) as well as any other place that requires a type. An alternative (perhaps better?) design would be to have a (global?) type table (like a symbol table), and we would reference a given type by a pointer (just like a Var references a symbol), and appropriate serialization/deserialization.
+* Related: Should types by unique? Currently we compare types like `(Integer ....)` always by comparing all details each time. It would be much faster to just compare unique integer IDs. But how often does that happen? Often the types have to be compatible but not always exactly equal. Although we should make things so that types have to be exactly equal (otherwise just cast it first). For example a function call and function signature should then have exactly the same type IDs.
 
 # Runtime Library
 
