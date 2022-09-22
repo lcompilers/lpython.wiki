@@ -95,6 +95,11 @@ detailed structure of ASR, such as:
   So we split BinOp into IntegerBinOp, RealBinOp and ComplexBinOp. This
   simplified the backends.
 
+* At a technical level, we want to represent ASR in some simple high level
+  format (we chose ASDL) that is on the order of 100 lines long and
+  automatically generate highly efficient C++ code to create, walk/visit,
+  serialize/deserialize, print etc. (on the order of 10,000 lines).
+
 This still leaves many possible design decisions, such as:
 
 * Have statements and expressions vs just expressions
@@ -102,6 +107,7 @@ This still leaves many possible design decisions, such as:
 * Should we use basic blocks (that do not contains branches).
 * Should we enforce canonical ASR, and let the frontend always create ASR in
   canonical form
+* How should function signatures be handled (separate type, etc.)
 
 # Runtime Library
 
