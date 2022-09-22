@@ -10,3 +10,4 @@ Here are some older relevant documents for reference:
 * https://gitlab.com/lfortran/lfortran/-/wikis/Implementation%20Status%20of%20Intrinsic%20Functions
 * https://gitlab.com/lfortran/lfortran/-/wikis/Platform%20Calling%20Conventions%20and%20ABI
 * https://gitlab.com/lfortran/lfortran/-/wikis/Design%20of%20Error%20Messages
+* https://github.com/lcompilers/lpython/blob/245eb5c2937ab571ef7426622f65f6e5533203f5/src/libasr/ASR.asdl
