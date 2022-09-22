@@ -8,7 +8,7 @@ Welcome to the lpython wiki!
 
 # LPython Design
 
-[[ASR Design]
+[[ASR Design]]
 
 [[Array Types Design]]
 
