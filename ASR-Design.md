@@ -6,6 +6,116 @@ The LFortran compiler was initially designed using AST (Abstract Syntax Tree) an
 
 The previous paragraph is the basic motivation for ASR, but there is still a lot of freedom left in the details how the ASR should look like. This document systematically discusses the ASR design, and provides documentation how to modify it or add to it as the needs of LCompilers evolve.
 
+# Requirements
+
+There are two main requirements:
+
+* We want ASR to be a standalone representation, as far from the original
+  surface language (Python, Fortran, ...) as possible, without losing any
+  semantic information, so that it is always possible to convert ASR back to
+  the original language, but we do not need to deal with often complicated
+  surface level semantics (such as scope rules, what type is 1/2, and so on).
+
+* We want ASR to have all the semantics figured out locally, so that that the
+  backends (LLVM, WebAssembly, etc.) can generate code immediately by visiting
+  each node without having to do extra passes over ASR to figure things out.
+  Everything must be accessible either directly in the node, or via a few
+  pointer dereferences (for example it is ok to go from an ASR node to its
+  parent symbol table, then up to the module symbol table, then to the ASR node
+  of the module, to determine its name; as long as it is just pointer hops; it
+  would not be ok to loop over ASR to examine each module to find which one
+  contains the given node).
+
+In addition to the above, there are several other requirements that guide the
+detailed structure of ASR, such as:
+
+* In Debug mode we want quick compilation. So we want each language feature to
+  be faithfully represented close to the original form and not do any kind of
+  complicated transformations, so that we can quickly generate LLVM or other
+  code. In particular, in theory, just source code -> AST -> ASR -> LLVM passes
+  are needed. We should not need to do any kind of rewriting of ASR after it is
+  constructed. Everything should be in the form that we can immediately lower
+  to LLVM (and other representations).
+
+* So as an example of the prior point: in Fortran (and possibly later in Python
+  too) to determine the type such as `real(dp)` we need to know the compile
+  time value of `dp`. So we always force the frontend to provide a compile time
+  value of any expression if it exists and store it in ASR. Then we can quickly
+  determine the value of `dp` when it is encountered and determine the type.
+  But we do not want to be doing any more than that, for performance reasons in
+  Debug mode.
+
+* In Release mode we want the best optimizations, represented as ASR -> ASR
+  passes, so we want to be able to represent all high level optimizations in
+  ASR. We should eventually do function inlining, code rewriting, dead code
+  elimination, loop unrolling, moving things around, promote allocatable arrays
+  to stack arrays, etc. The optimizations left for LLVM: promoting variables to
+  registers, some simple cleanup of generated LLVM code (like "i + 1 - 1"), and
+  any low level optimization that LLVM can do, as long as it plays nicely with
+  ours. We should generate such LLVM code so that LLVM can finish the job.
+
+* We want a verify() pass that we run after we construct ASR and after each ASR
+  -> ASR pass to check that ASR conforms to our semantic requirements for it.
+
+* We want any valid ASR (i.e., ASR that passes the verify() check) to always be
+  possible to lower it to LLVM. In general all backends should always generate
+  correct code for any ASR that passes verify(). The only possible error a
+  backend can say is "Not implemented yet". In practice, a given backend might
+  choose to call some ASR passes to rewrite some ASR nodes with some other ones
+  (for example the LLVM backend calls an ASR pass to rewrite for loops to while
+  loops, so that we only have to implement and maintain while loops in the LLVM
+  backend), but that is just an implementation detail of the backend, from the
+  user perspective the LLVM backend can accept any valid ASR code.
+
+* We do not prescribe how the given ASR node / feature is implemented in the
+  backend. We are not tied to any ABI (Application Binary Interface). The
+  backend can choose any representation it wants. Some nodes have a flag like
+  `abi = BindC`, in which case we are requiring the node to be ABI compatible
+  with C; this can then be used for C interoperability. We can add more abi,
+  like GFortran, Python, etc.
+
+* Within the constrains above, we try to keep ASR as simple and abstract as
+  possible. For example we merged Subroutines/Functions into just Functions
+  (one less node to implement and worry about in the backends).
+
+* We often evaluate a change in ASR based on if it simplifies code in the LLVM
+  and other backends. For example, we used to have a BinOp that handled all
+  types (real, integer, complex), and each backend had a switch based on type.
+  So we split BinOp into IntegerBinOp, RealBinOp and ComplexBinOp. This
+  simplified the backends.
+
+This still leaves many possible design decisions, such as:
+
+* Have statements and expressions vs just expressions
+* How arrays are handled (Array(Integer) vs Integer(dimension * ))
+* Should we use basic blocks (that do not contains branches).
+* Should we enforce canonical ASR, and let the frontend always create ASR in
+  canonical form
+
+# Runtime Library
+
+There are many designs possible, we opted to implement as much of the runtime
+library as possible as regular ASR code (in the surface language itself), that
+gets compiled (and optimized) without any special handling. Functions like
+search, trigonometric functions, most array functions (sum, mean, linear
+algebra), etc. can all be implemented as pure ASR code.
+
+If a given operation cannot be implemented using existing ASR nodes, in other
+words, it requires access to the implementation of the feature (say the size of
+an array, which depends on how the array descriptor is implemented), then we
+add a dedicated ASR node (such as ArraySize).
+
+Some features (say `clock_time`) could be implemented using an ASR node, and
+maybe they should. We chose to keep ASR simple, and we implement these by
+calling into C, because each surface language has very specific, system and
+platform dependent functionality, so we simply implement this in C, then in
+Python/Fortran that calls into C. From ASR's perspective, the user facing
+function is regular ASR, that internally calls into C.
+
+File IO currently is represented in ASR in quite Fortran specific way. We'll
+probably refactor it into a language independent way as much as we can. The
+rest will have to be handled via C calls.
+
 # Links
 
 Here are some older relevant documents for reference:
