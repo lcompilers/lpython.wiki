@@ -37,6 +37,16 @@ There are two main requirements:
   would not be ok to loop over ASR to examine each module to find which one
   contains the given node).
 
+There is an intuitive consequence of all the above and below requirements:
+
+* We can think of ASR as the simplest core symbolic representation of the
+  surface language. All the cruft is abstracted away, but all the important
+  things stay, nothing was lost. We can then use ASR to manipulate the
+  language. To think of the language, we can simply think of ASR. ASR was
+  designed to be equivalent to the language. At the same time, it can
+  immediately be lowered to machine code (and obviously anything higher level
+  like LLVM), everythig is simple and clear how to do so.
+
 In addition to the above, there are several other requirements that guide the
 detailed structure of ASR, such as:
 
@@ -94,6 +104,18 @@ detailed structure of ASR, such as:
   types (real, integer, complex), and each backend had a switch based on type.
   So we split BinOp into IntegerBinOp, RealBinOp and ComplexBinOp. This
   simplified the backends.
+
+* Backends that lower (LLVM, WebAssembly, x86) can use the compile time value
+  as well as can internally apply any ASR -> ASR simplification (such as for
+  loops -> while loops) to make things easier and to keep the final code more
+  optimized.
+
+* Backends that compile to surface languages (Python, C, C++, Fortran, Julia)
+  should keep the code as readable and as close to the original surface
+  language (that the ASR was generated from) as possible. That means, they
+  should not apply compile time value for expressions (e.g., they should print
+  `(2+3)*5` and not `25` even though `25` is available in ASR as the value) and
+  they should not rewrite ASR.
 
 * At a technical level, we want to represent ASR in some simple high level
   format (we chose ASDL) that is on the order of 100 lines long and
