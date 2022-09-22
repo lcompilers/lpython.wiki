@@ -19,6 +19,22 @@ The previous paragraph is the basic motivation for ASR, but there is still a lot
 
 # Requirements
 
+## High Level
+
+A simple intuitive definition of ASR:
+
+* We can think of ASR as the simplest core symbolic representation of the
+  surface language. All the cruft is abstracted away, but all the important
+  things stay, nothing was lost. We can then use ASR to manipulate the
+  language. To think of the language, we can simply think of ASR. ASR was
+  designed to be equivalent to the language. At the same time, it can
+  immediately be lowered to machine code (and obviously anything higher level
+  like LLVM), everythig is simple and clear how to do so.
+
+To achieve this, we need to go deeper.
+
+## Middle Level
+
 There are two main requirements:
 
 * We want ASR to be a standalone representation, as far from the original
@@ -37,15 +53,7 @@ There are two main requirements:
   would not be ok to loop over ASR to examine each module to find which one
   contains the given node).
 
-There is an intuitive consequence of all the above and below requirements:
-
-* We can think of ASR as the simplest core symbolic representation of the
-  surface language. All the cruft is abstracted away, but all the important
-  things stay, nothing was lost. We can then use ASR to manipulate the
-  language. To think of the language, we can simply think of ASR. ASR was
-  designed to be equivalent to the language. At the same time, it can
-  immediately be lowered to machine code (and obviously anything higher level
-  like LLVM), everythig is simple and clear how to do so.
+## Low Level
 
 In addition to the above, there are several other requirements that guide the
 detailed structure of ASR, such as:
