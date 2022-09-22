@@ -8,6 +8,8 @@ Welcome to the lpython wiki!
 
 # LPython Design
 
+[[ASR Design]
+
 [[Array Types Design]]
 
 [[Intrinsic Functions Design]]
