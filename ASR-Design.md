@@ -1,5 +1,16 @@
 # Abstract Semantic Representation (ASR) Design
 
+# How to Contribute
+
+You can modify online at https://github.com/lcompilers/lpython/wiki/ASR-Design,
+or you can modify locally using git and push:
+
+    git clone git@github.com:lcompilers/lpython.wiki.git
+    cd lpython.wiki
+    vi ASR-Design.md
+    git commit -a
+    git push origin master
+
 # Quick History and Motivation
 
 The LFortran compiler was initially designed using AST (Abstract Syntax Tree) and annotating the tree with types and a symbol table. Then the AST + annotations were lowered to LLVM. The semantic analysis code that took AST and appended type annotations and symbol table, together with lowering to LLVM was very complicated, because it was not clear what exactly the output of the semantic analysis should be, and if a bug is in the AST+annotations lowering stage, or in the semantic analysis itself (or both). The code was getting complex and hard to develop. We searched for a solution and came up with an intermediate representation that we call ASR (Abstract Semantic Representation). The semantic analysis takes AST and returns ASR. The LLVM backend takes ASR and creates LLVM. Adding ASR to LFortran cleaned up the code and set firm boundaries what the input and output of each stage of the compiler is.
