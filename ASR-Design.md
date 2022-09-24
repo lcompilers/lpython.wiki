@@ -172,6 +172,32 @@ File IO currently is represented in ASR in quite Fortran specific way. We'll
 probably refactor it into a language independent way as much as we can. The
 rest will have to be handled via C calls.
 
+# Possible Ambiguities
+
+### Distinguishing between a pointer and a non-pointer variable
+
+Posting the discussion I and **@certik** had about this,
+
+1. Var can store both pointer and non-pointers.
+2. And pointer can be used as a non-pointer variable (in Fortran, `libasr` is shared).
+3. So, sometimes its not clear how many times you have load to the `llvm::Value*` associated with a `Var`.
+4. Like say,
+```fortran
+integer, pointer :: pi
+integer :: i
+integer :: a(4)
+pi => i
+a(pi) = 0
+```
+5. Now the ASR will have `Assignment(ArrayItem(Var(a), Var(pi)), 0)`.
+6. Now in LLVM `a` is a `struct*` (pointer to struct), `pi` is `i32**`.
+7. Well when you visit `Var(a)`, you can't load `llvm::Value* tmp`. Because you need a pointer.
+8. But when you visit `Var(pi)` you need to load twice becuase you need `i32` and not `i32*` or `i32**`.
+9. For now I am using `ptr_loads` which specifies how many times to load a pointer when you `visit_Var`.
+10. Keep using `ptr_loads` as the general solution for now as it works and is simple. Easy to override and restore between multiple calls.
+
+This is one of the ambiguities which should be handled in ASR ideally but doing too much abstraction in ASR right now is not a good idea. Instead we should learn, experiment and then after some time when backends stabilise and we implement all the crucial features, we can make ASR handle these kinds of ambiguities. 
+
 # Links
 
 Here are some older relevant documents for reference:
