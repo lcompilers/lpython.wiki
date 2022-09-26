@@ -200,6 +200,10 @@ This is one of the ambiguities which should be handled in ASR ideally but doing 
 
 Also later writing a complete C frontend (LC) that can compile any C code to ASR and LLVM will forces us to design this well, as pointers are inherent in C programs.
 
+### Ensuring deepcopy by default
+
+There is one more thing but more concerned about the backend. We should make sure we are deep-copying  objects by default. Right now there is some non-uniformity in that regard. We need to test and make this consistent. We can’t shallow copy objects because otherwise we will face the same performance issues as CPython and also our optimizations ASR->ASR will break.
+
 # Links
 
 Here are some older relevant documents for reference:
