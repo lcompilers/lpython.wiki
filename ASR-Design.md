@@ -204,6 +204,14 @@ Also later writing a complete C frontend (LC) that can compile any C code to ASR
 
 There is one more thing but more concerned about the backend. We should make sure we are deep-copying  objects by default. Right now there is some non-uniformity in that regard. We need to test and make this consistent. We can’t shallow copy objects because otherwise we will face the same performance issues as CPython and also our optimizations ASR->ASR will break.
 
+### Handling of lower bound, stride, offset and column/row order
+
+Currently the lower bound is part of the type, and can be any runtime (or compile time) expression. In each function the lower bound can be set for any argument (or a local array), and the expression for it must be computable at the point when the function is called (effectively at the call site).
+
+The stride, offset and column/row order is currently either not implemented, or only part of the runtime array descriptor, which is a backend choice.
+
+We should investigate if it makes sense to move stride, offset (padding of each row/dimension) and column/row order into ASR just like the lower bound is. It seems these features only influence how the array is indexed, so the ArrayIndex (and ArraySection).
+
 # Links
 
 Here are some older relevant documents for reference:
