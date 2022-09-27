@@ -212,6 +212,8 @@ The stride, offset and column/row order is currently either not implemented, or 
 
 We should investigate if it makes sense to move stride, offset (padding of each row/dimension) and column/row order into ASR just like the lower bound is. It seems these features only influence how the array is indexed, so the ArrayIndex (and ArraySection).
 
+An idea is to store the lower index, stride, offset/padding and column/row order only when it is needed, that is, with each ArrayIndex, ArraySection (and anywhere else it is needed).
+
 # Links
 
 Here are some older relevant documents for reference:
