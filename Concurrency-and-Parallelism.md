@@ -6,5 +6,5 @@ This is a brainstorming list of candidate ideas for adding concurrency and paral
 
 * Clojure's Five-Pointed Star: Atom, Agent, Var, Future, Promise --- Implementing Rx in Clojure revealed that all five of these constructs were required, and no more. This is strong evidence that these five constructs are sufficient and necessary for any concurrency abstractions. They inhabit a level above STM and below async / await. 
 
-* async / await --- This popular abstraction might be the best and easiest to expose at the top level.
+* async / await --- This popular abstraction might be the best and easiest to expose at the top level of ASR.
 
