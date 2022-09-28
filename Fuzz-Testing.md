@@ -3,8 +3,8 @@ ASR (SynNASR) and semantically constrained nonsense
 ASR (SemNASR).
 
 - SynNASR is for testing error paths in the ASR backends. A
-  random utterance is overwhelmingly likely to be
-  semantically meaningless, but it must NEVER crash a
+  random utterance is overwhelmingly unlikely to be
+  semantically meaningful, but it must NEVER crash a
   back-end nor cause it to go into an infinite loop (spin).
   An example is a IntegerBinOp expression with a string and
   a float as arguments. ASDL allows this, but backends must
