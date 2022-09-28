@@ -11,7 +11,7 @@ ASR (SemNASR).
   reject it.
 
 - SemNASR is for testing happy paths in the backends. SemNASR
-  should be semantically valid, we should be able to
+  should be (meta-)semantically valid, we should be able to
   independently compute results, and we should be able to
   round-trip examples. For example, an IntegerBinOp with
   two IntegerConstant instances of the same kind, say i16,
