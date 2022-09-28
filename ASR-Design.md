@@ -220,6 +220,7 @@ With runtime array descriptors with strides, many compilers generate two version
 
 Here are some older relevant documents for reference:
 
+* https://github.com/lcompilers/lpython/wiki/Intrinsic-Functions-Design#asr-requirements
 * https://gitlab.com/lfortran/lfortran/-/wikis/design
 * https://gitlab.com/lfortran/lfortran/-/wikis/FAQ
 * https://gitlab.com/lfortran/lfortran/-/wikis/Intrinsic-Functions
