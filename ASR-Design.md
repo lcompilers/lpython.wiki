@@ -134,6 +134,8 @@ detailed structure of ASR, such as:
   automatically generate highly efficient C++ code to create, walk/visit,
   serialize/deserialize, print etc. (on the order of 10,000 lines).
 
+* See also these ASR requirements: https://github.com/lcompilers/lpython/wiki/Intrinsic-Functions-Design#asr-requirements
+
 This still leaves many possible design decisions, such as:
 
 * Have statements and expressions vs just expressions
