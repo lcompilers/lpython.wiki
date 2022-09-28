@@ -1,5 +1,5 @@
 This is a tracking page for a testing effort for ASR (https://github.com/rebcabin/ClojureProjects002/tree/master/asr)œ. The idea is to generate random utterances that adhere to the ASDL grammar for ASR, and then feed them to the backends. The random utterances are called Nonsense ASR, or NASR. There are two kinds of NASR: syntactically correct nonsense
-ASR (SynNASR) from semantically constrained nonsense
+ASR (SynNASR) and semantically constrained nonsense
 ASR (SemNASR).
 
 - SynNASR is for testing error paths in the ASR backends. A
