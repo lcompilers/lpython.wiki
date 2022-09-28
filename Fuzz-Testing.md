@@ -6,7 +6,7 @@ ASR (SemNASR).
   random utterance is overwhelmingly likely to be
   semantically meaningless, but it must NEVER crash a
   back-end nor cause it to go into an infinite loop (spin).
-  An example is a IntegerBinNop expression with a string and
+  An example is a IntegerBinOp expression with a string and
   a float as arguments. ASDL allows this, but backends must
   reject it.
 
