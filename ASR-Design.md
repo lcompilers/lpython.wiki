@@ -238,6 +238,7 @@ See this issue for more background and discussion: https://github.com/lcompilers
 A very common question is why not add unsigned integers (`u8`, `u16`, `u32`, `u64`) in addition to the existing signed integers (kind=1, 2, 3, 4; in LPython they are called `i8`, `i16`, `i32`, `i64`). We are trying to keep the number of types in ASR to minimum. By adding unsigned integers, it will add complexity to ASR of handling and verifying all various combinations that are allowed or not allowed and it also adds complexities to the frontends and backends. In general there are many pitfalls with unsigned integers:
 
 * Subtracting two unsigned integers can wrap around (e.g. 3 - 5 = -2 -> -2+UINT_MAX+1).
+* Consequently 3 - 5 < 3 is false, which can easily lead to many bugs in a code
 * Complicated automatic casting in the frontend for things like comparisons of signed and unsigned integers
 * Hard to figure out for users when to use each type. For example it's safer to use signed integers, except when a function returns an unsigned integer (say the `.size()` function in C++), then one gets compiler warnings in loops like `for (int64_t i=0; i < x.size(); i++)` of comparing signed and unsigned integer, so one is forced to rewrite to `for (uint64_t i=0; i < x.size(); i++)`.
 
