@@ -242,9 +242,14 @@ Many high level languages for scientific numerical computing such as Python or F
 * Subtracting two unsigned integers can wrap around (e.g. 3 - 5 = -2 -> -2+UINT_MAX+1).
 * Consequently 3 - 5 < 3 is false, which can easily lead to many bugs in a code
 * The last condition in `unsigned int x = 1; int y = -2; (x + y > 0)` evaluated to true, even though with signed integers `x+y=(1)+(-2)=-1`.
+* Infinite loop: `for (unsigned z = 5; z >= 0; z--) { do_something(z); }`
 * Complicated automatic casting in the frontend for things like comparisons of signed and unsigned integers
 * Hard to figure out for users when to use each type. For example it's safer to use signed integers, except when a function returns an unsigned integer (say the `.size()` function in C++), then one gets compiler warnings in loops like `for (int64_t i=0; i < x.size(); i++)` of comparing signed and unsigned integer, so one is forced to rewrite to `for (uint64_t i=0; i < x.size(); i++)`.
 * Unsigned integers cannot be treated as a range-limited version of signed ones because their range of values is not a subset of the signed integers range. Neither signed, nor unsigned integers are subtypes of each other. For example -128 <= i8 <= 127 but 0 <= u8 <= 255, so `x: i8` with the condition of `x > 0` is not equal to `x: u8`, because for example x=200 is representable a `u8`, but not `i8`.
+* Many developers (but not all) believe that unsigned integers should be avoided, such as the [Google C++ guidelines](https://google.github.io/styleguide/cppguide.html#Integer_Types):
+  * > You should not use the unsigned integer types such as uint32_t, unless there is a valid reason such as representing a bit pattern rather than a number, or you need defined overflow modulo 2^N. In particular, do not use unsigned types to say a number will never be negative. Instead, use assertions for this.
+  * > Unsigned integers are good for representing bitfields and modular arithmetic. Because of historical accident, the C++ standard also uses unsigned integers to represent the size of containers - many members of the standards body believe this to be a mistake, but it is effectively impossible to fix at this point. The fact that unsigned arithmetic doesn't model the behavior of a simple integer, but is instead defined by the standard to model modular arithmetic (wrapping around on overflow/underflow), means that a significant class of bugs cannot be diagnosed by the compiler. In other cases, the defined behavior impedes optimization.
+  * > That said, mixing signedness of integer types is responsible for an equally large class of problems. The best advice we can provide: try to use iterators and containers rather than pointers and sizes, try not to mix signedness, and try to avoid unsigned types (except for representing bitfields or modular arithmetic). Do not use an unsigned type merely to assert that a variable is non-negative.
 
 From the ASR's perspective, we are trying to keep the number of types in ASR to minimum. By adding unsigned integers, it will add complexity to ASR of handling and verifying all various combinations that are allowed or not allowed and it also adds complexities to the frontends and backends.
 
@@ -253,6 +258,7 @@ The few use cases when unsigned integers are needed can be handled as follows:
 * Interfacing with a C function that accepts or returns an unsigned integer, for example u16. Just use i16 in ASR. It has the same length in binary. If one needs to recover the full range of u16 (0..65535), one can assign the i16 to i32, then check if it is negative, and add 65535+1 if needed. The same going the other way.
 * The twice larger maximum integer range is required; just use one higher version, so u8->i16; u16->i32; u32->i64. For u64 there are a few large values that cannot be represented by i64. One should design scientific algorithms to not need such large integers, or one can use floating point numbers or arbitrary precision integers (that we should add to ASR).
 * As a handle ID, say u64. Just use i64 instead.
+* Bitfield / bit pattern, say u16: use i16 and the bit manipulation ASR nodes.
 
 # Links
 
