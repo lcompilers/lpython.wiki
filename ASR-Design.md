@@ -242,6 +242,7 @@ Many high level languages for scientific numerical computing such as Python or F
 * Subtracting two unsigned integers can wrap around (e.g. 3 - 5 = -2 -> -2+UINT_MAX+1).
 * Consequently 3 - 5 < 3 is false, which can easily lead to many bugs in a code
 * The last condition in `unsigned int x = 1; int y = -2; (x + y > 0)` evaluated to true, even though with signed integers `x+y=(1)+(-2)=-1`.
+* Another variant: `unsigned int a = 1000; signed int b = -1; (a > b)` evaluates to false, even though with signed integers (1000 > -1 is true)
 * Infinite loop: `for (unsigned z = 5; z >= 0; z--) { do_something(z); }`
 * Complicated automatic casting in the frontend for things like comparisons of signed and unsigned integers
 * Hard to figure out for users when to use each type. For example it's safer to use signed integers, except when a function returns an unsigned integer (say the `.size()` function in C++), then one gets compiler warnings in loops like `for (int64_t i=0; i < x.size(); i++)` of comparing signed and unsigned integer, so one is forced to rewrite to `for (uint64_t i=0; i < x.size(); i++)`.
@@ -259,6 +260,12 @@ The few use cases when unsigned integers are needed can be handled as follows:
 * The twice larger maximum integer range is required; just use one higher version, so u8->i16; u16->i32; u32->i64. For u64 there are a few large values that cannot be represented by i64. One should design scientific algorithms to not need such large integers, or one can use floating point numbers or arbitrary precision integers (that we should add to ASR).
 * As a handle ID, say u64. Just use i64 instead.
 * Bitfield / bit pattern, say u16: use i16 and the bit manipulation ASR nodes.
+
+References:
+
+* [Bjarne Stroustrup: Subscripts and sizes should be signed](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2019/p1428r0.pdf)
+* https://blog.libtorrent.org/2016/05/unsigned-integers/
+* [Unsigned integers, and why to avoid them](https://www.learncpp.com/cpp-tutorial/unsigned-integers-and-why-to-avoid-them/)
 
 # Links
 
