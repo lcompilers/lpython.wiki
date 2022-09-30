@@ -252,6 +252,7 @@ The few use cases when unsigned integers are needed can be handled as follows:
 
 * Interfacing with a C function that accepts or returns an unsigned integer, for example u16. Just use i16 in ASR. It has the same length in binary. If one needs to recover the full range of u16 (0..65535), one can assign the i16 to i32, then check if it is negative, and add 65535+1 if needed. The same going the other way.
 * The twice larger maximum integer range is required; just use one higher version, so u8->i16; u16->i32; u32->i64. For u64 there are a few large values that cannot be represented by i64. One should design scientific algorithms to not need such large integers, or one can use floating point numbers or arbitrary precision integers (that we should add to ASR).
+* As a handle ID, say u64. Just use i64 instead.
 
 # Links
 
