@@ -235,12 +235,23 @@ See this issue for more background and discussion: https://github.com/lcompilers
 
 ## Unsigned integers
 
-A very common question is why not add unsigned integers (`u8`, `u16`, `u32`, `u64`) in addition to the existing signed integers (kind=1, 2, 3, 4; in LPython they are called `i8`, `i16`, `i32`, `i64`). We are trying to keep the number of types in ASR to minimum. By adding unsigned integers, it will add complexity to ASR of handling and verifying all various combinations that are allowed or not allowed and it also adds complexities to the frontends and backends. In general there are many pitfalls with unsigned integers:
+A very common question is why not add unsigned integers (`u8`, `u16`, `u32`, `u64`) in addition to the existing signed integers (kind=1, 2, 3, 4; in LPython they are called `i8`, `i16`, `i32`, `i64`).
+
+Many high level languages for scientific numerical computing such as Python or Fortran do not have unsigned integers in the language because there are many pitfalls with them:
 
 * Subtracting two unsigned integers can wrap around (e.g. 3 - 5 = -2 -> -2+UINT_MAX+1).
 * Consequently 3 - 5 < 3 is false, which can easily lead to many bugs in a code
+* The last condition in `unsigned int x = 1; int y = -2; (x + y > 0)` evaluated to true, even though with signed integers `x+y=(1)+(-2)=-1`.
 * Complicated automatic casting in the frontend for things like comparisons of signed and unsigned integers
 * Hard to figure out for users when to use each type. For example it's safer to use signed integers, except when a function returns an unsigned integer (say the `.size()` function in C++), then one gets compiler warnings in loops like `for (int64_t i=0; i < x.size(); i++)` of comparing signed and unsigned integer, so one is forced to rewrite to `for (uint64_t i=0; i < x.size(); i++)`.
+* Unsigned integers cannot be treated as a range-limited version of signed ones because their range of values is not a subset of the signed integers range. Neither signed, nor unsigned integers are subtypes of each other. For example -128 <= i8 <= 127 but 0 <= u8 <= 255, so `x: i8` with the condition of `x > 0` is not equal to `x: u8`, because for example x=200 is representable a `u8`, but not `i8`.
+
+From the ASR's perspective, we are trying to keep the number of types in ASR to minimum. By adding unsigned integers, it will add complexity to ASR of handling and verifying all various combinations that are allowed or not allowed and it also adds complexities to the frontends and backends.
+
+The few use cases when unsigned integers are needed can be handled as follows:
+
+* Interfacing with a C function that accepts or returns an unsigned integer, for example u16. Just use i16 in ASR. It has the same length in binary. If one needs to recover the full range of u16 (0..65535), one can assign the i16 to i32, then check if it is negative, and add 65535+1 if needed. The same going the other way.
+* The twice larger maximum integer range is required; just use one higher version, so u8->i16; u16->i32; u32->i64. For u64 there are a few large values that cannot be represented by i64. One should design scientific algorithms to not need such large integers, or one can use floating point numbers or arbitrary precision integers (that we should add to ASR).
 
 # Links
 
