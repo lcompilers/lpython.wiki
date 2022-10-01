@@ -262,12 +262,16 @@ Many high level languages for scientific numerical computing such as Python or F
 
 From the ASR's perspective, we are trying to keep the number of types in ASR to minimum. By adding unsigned integers, it will add complexity to ASR of handling and verifying all various combinations that are allowed or not allowed and it also adds complexities to the frontends and backends.
 
-The few use cases when unsigned integers are needed can be handled as follows:
+Some use cases for unsigned integers and how to handle them using signed integers:
 
 * Interfacing with a C function that accepts or returns an unsigned integer, for example u16. Just use i16 in ASR. It has the same length in binary. If one needs to recover the full range of u16 (0..65535), one can assign the i16 to i32, then check if it is negative, and add 65535+1 if needed. The same going the other way.
 * The twice larger maximum integer range is required; just use one higher version, so u8->i16; u16->i32; u32->i64. For u64 there are a few large values that cannot be represented by i64. One should design scientific algorithms to not need such large integers, or one can use floating point numbers or arbitrary precision integers (that we should add to ASR).
 * As a handle ID, say u64. Just use i64 instead.
 * Bitfield / bit pattern, say u16: use i16 and the bit manipulation ASR nodes.
+* Integer [modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic): that is a specialized use case, typically as part of a computer algebra system. You typically need other moduli than what unsigned integers can provide (256, 65,536, etc.). One would often need other such specialized types as well, such as various polynomial classes. It is a much bigger scope to target a computer algebra system domain. For now we want to focus on array oriented scientific computing.
+
+If we are going to support unsigned integers, one clean way to do it is to introduce an opaque type, such a `OpaqueType(identifier name, int size_in_bytes)`, where the frontend can set `u8`, `u16`, etc. for `name`, and the number of bytes it occupies in memory. ASR would allow casting this to signed integer type to do arithmetic, but otherwise one would not be able to do much with it. The frontend could use it for communicating with the C backend to generate unsigned integers for C interoperation.
+
 
 References:
 
