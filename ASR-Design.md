@@ -233,7 +233,7 @@ Sometimes it would be very natural to have pointers to other nodes, but it becom
 
 See this issue for more background and discussion: https://github.com/lcompilers/lpython/issues/1167
 
-## Unsigned integers
+### Unsigned integers
 
 A very common question is why not add unsigned integers (`u8`, `u16`, `u32`, `u64`) in addition to the existing signed integers (kind=1, 2, 3, 4; in LPython they are called `i8`, `i16`, `i32`, `i64`).
 
