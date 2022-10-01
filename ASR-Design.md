@@ -239,6 +239,8 @@ References:
 
 * [Guy L. Steele. Lambda: the ultimate goto](https://dspace.mit.edu/bitstream/handle/1721.1/5753/AIM-443.pdf)
 
+* [Matthew Flatt, et al. Adding Delimited and Composable Control to a Production Programming Environment](https://www.cs.utah.edu/plt/publications/icfp07-fyff.pdf)
+
 ### Unsigned integers
 
 A very common question is why not add unsigned integers (`u8`, `u16`, `u32`, `u64`) in addition to the existing signed integers (kind=1, 2, 3, 4; in LPython they are called `i8`, `i16`, `i32`, `i64`).
