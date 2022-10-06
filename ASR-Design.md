@@ -278,6 +278,8 @@ References:
 * [Bjarne Stroustrup: Subscripts and sizes should be signed](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2019/p1428r0.pdf)
 * https://blog.libtorrent.org/2016/05/unsigned-integers/
 * [Unsigned integers, and why to avoid them](https://www.learncpp.com/cpp-tutorial/unsigned-integers-and-why-to-avoid-them/)
+* https://www.boost.org/doc/libs/develop/libs/safe_numerics/doc/html/index.html
+* https://github.com/PeterSommerlad/PSsimplesafeint
 
 # Links
 
