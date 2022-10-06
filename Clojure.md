@@ -114,15 +114,3 @@ Make sure the following cell works (Shift-Enter with the cursor inside):
 * https://github.com/technomancy/leiningen/blob/stable/doc/TUTORIAL.md
 * https://clojure.org/guides
 * https://clojure.org/reference
-
-```python
-
-```
-
-```python
-
-```
-
-```python
-
-```
