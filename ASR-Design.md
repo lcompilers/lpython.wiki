@@ -152,7 +152,7 @@ This still leaves many possible design decisions, such as:
 
 # Runtime Library
 
-There are many designs possible, we opted to implement as much of the runtime
+There are many designs possible, we initially opted to implement as much of the runtime
 library as possible as regular ASR code (in the surface language itself), that
 gets compiled (and optimized) without any special handling. Functions like
 search, trigonometric functions, most array functions (sum, mean, linear
@@ -173,6 +173,25 @@ function is regular ASR, that internally calls into C.
 File IO currently is represented in ASR in quite Fortran specific way. We'll
 probably refactor it into a language independent way as much as we can. The
 rest will have to be handled via C calls.
+
+The new iteration of this design is based on:
+
+* The ASR must be language independent
+* It must have all the semantics in
+* The backends and optimizer needs access to many intrinsics like `sin` or `sqrt` to make optimizing decisions as well as to generate efficient instructions
+
+Consequently, the ASR must contain information about such intrinsics. We do not want to represent all intrinsics, especially those that are surface language dependent, or those that cannot be parallelized or used in declarations declarations due to side-effects. We essentially want to only do this for "math" functions: special functions and functions that we need in optimizers, which are our own "special functions". So for now we assume that all such intrinsics are deterministic, side-effects-free, are implemented using existing ASR (can be implemented in the surface language). We create a new expr node `IntrinsicFunction` which contains the arguments, function ID ("sin"), and overload ID (a particular generic overload of sin based on the signature, 0-10, or so).
+
+The kinds of functions that will be represented as `IntrinsicFunction` are:
+
+* All math special functions: Sqrt, Abs, Modulo, Sin, Cos, LegendreP, BesselJ, Hypergeometric functions, Elliptic integrals, ...
+* Our own special functions, such as FlipSign, that the optimizer identifies in code, for which one can either apply special optimizations or the backend can generate more efficient instructions
+* Symbolic algorithms such as: Limit, D (differentiate), N (numerical evaluation), Integrate, Sum, Apart, Together, Series, Expand, ExpandFunction, ExpandTrig, LeadingTerm, RewriteAsSum, Subs, Domain, Range
+
+All these can be implemented in the surface langauge. If they cannot, then they belong into the "core ASR", having an actual ASR node (other than `IntrinsicFunction`).
+
+As a bonus, this approach unifies numerical and symbolic computing in ASR.
+
 
 # Possible Ambiguities
 
