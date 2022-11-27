@@ -202,6 +202,8 @@ This provides a hierarchical structure of ASR:
 * IntrinsicFunction is the highest level, uses the previous two lower levels
 
 
+This is not the final design, we still leave the door open to further improvements, we can decide later where exactly the line goes, we can move more functions into IntrinsicFunction, such as BinOp, but for now we keep BinOp outside.
+
 # Possible Ambiguities
 
 ### Distinguishing between a pointer and a non-pointer variable
