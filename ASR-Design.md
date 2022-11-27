@@ -179,18 +179,27 @@ The new iteration of this design is based on:
 * The ASR must be language independent
 * It must have all the semantics in
 * The backends and optimizer needs access to many intrinsics like `sin`, `modulo`, `abs` or `sqrt` to make optimizing decisions as well as to generate efficient instructions; it couples the backend to the frontend, we do not want that
+* When the user (or optimizer) specifies a high level special function like `sqrt` or `LegendreP`, we do not want to lower it in ASR, we want to represent it in a natural manner, without any coupling to the frontend, and without having to create a particular implementation in ASR (in a symbol table, etc.)
 
 Consequently, the ASR must contain information about such intrinsics. We do not want to represent all intrinsics, especially those that are surface language dependent, or those that cannot be parallelized or used in declarations declarations due to side-effects. We essentially want to only do this for "math" functions: special functions and functions that we need in optimizers, which are our own "special functions". So for now we assume that all such intrinsics are deterministic, side-effects-free, are implemented using existing ASR (can be implemented in the surface language). We create a new expr node `IntrinsicFunction` which contains the arguments, function ID ("sin"), and overload ID (a particular generic overload of sin based on the signature, 0-10, or so: integer, real, complex, symbolic, whatever combinations we will support for a given special function).
 
 The kinds of functions that will be represented as `IntrinsicFunction` are:
 
 * All math special functions: Sqrt, Abs, Modulo, Sin, Cos, LegendreP, BesselJ, Hypergeometric functions, Elliptic integrals, ...
-* Our own special functions, such as FlipSign, that the optimizer identifies in code, for which one can either apply special optimizations or the backend can generate more efficient instructions
+* Our own special functions, such as FlipSign, that the optimizer identifies in code, for which one can either apply special optimizations or the backend can generate more efficient instructions; we need a special function for every construct that the optimizer can recognize and backend efficiently implement
 * Symbolic algorithms such as: Limit, D (differentiate), N (numerical evaluation), Integrate, Sum, Apart, Together, Series, Expand, ExpandFunction, ExpandTrig, LeadingTerm, RewriteAsSum, Subs, Domain, Range
 
 All these can be implemented in the surface langauge. If they cannot, then they belong into the "core ASR", having an actual ASR node (other than `IntrinsicFunction`).
 
 As a bonus, this approach unifies numerical and symbolic computing in ASR.
+
+We create ASR->ASR passes that can transform any IntrinsicFunction into the implementation that we will maintain in a given surface language. We think of these implementations as ASR implementations, but we use some particular surface language, so that we have the freedom to make changes in ASR without breaking the runtime library. The backend is free to call this pass and then it does not need to implement any IntrinsicFunction; or it can decide to implement some (or all) IntrinsicFunctions for performance.
+
+This provides a hierarchical structure of ASR:
+
+* ASR core: a Scheme like subset that is self-contained and complete: lambda functions / closures, other such constructs
+* Higher level, we provide ASR passes to lower to the "core": DoLoop, Classes, Structs, Arrays, etc.
+* IntrinsicFunction is the highest level, uses the previous two lower levels
 
 
 # Possible Ambiguities
