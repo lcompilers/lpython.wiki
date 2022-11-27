@@ -178,7 +178,7 @@ The new iteration of this design is based on:
 
 * The ASR must be language independent
 * It must have all the semantics in
-* The backends and optimizer needs access to many intrinsics like `sin` or `sqrt` to make optimizing decisions as well as to generate efficient instructions
+* The backends and optimizer needs access to many intrinsics like `sin`, `modulo`, `abs` or `sqrt` to make optimizing decisions as well as to generate efficient instructions; it couples the backend to the frontend, we do not want that
 
 Consequently, the ASR must contain information about such intrinsics. We do not want to represent all intrinsics, especially those that are surface language dependent, or those that cannot be parallelized or used in declarations declarations due to side-effects. We essentially want to only do this for "math" functions: special functions and functions that we need in optimizers, which are our own "special functions". So for now we assume that all such intrinsics are deterministic, side-effects-free, are implemented using existing ASR (can be implemented in the surface language). We create a new expr node `IntrinsicFunction` which contains the arguments, function ID ("sin"), and overload ID (a particular generic overload of sin based on the signature, 0-10, or so).
 
