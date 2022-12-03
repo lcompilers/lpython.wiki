@@ -156,7 +156,7 @@ There are many designs possible, we initially opted to implement as much of the 
 library as possible as regular ASR code (in the surface language itself), that
 gets compiled (and optimized) without any special handling. Functions like
 search, trigonometric functions, most array functions (sum, mean, linear
-algebra), etc. can all be implemented as pure ASR code.
+algebra), etc. can all be implemented as pure ASR code. See also https://github.com/lcompilers/lpython/wiki/Intrinsic-Functions-Design for more details of the current design.
 
 If a given operation cannot be implemented using existing ASR nodes, in other
 words, it requires access to the implementation of the feature (say the size of
