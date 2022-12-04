@@ -204,6 +204,12 @@ This provides a hierarchical structure of ASR:
 
 This is not the final design, we still leave the door open to further improvements, we can decide later where exactly the line goes, we can move more functions into IntrinsicFunction, such as BinOp, but for now we keep BinOp outside.
 
+Here is how to decide if a given function `X` belongs into the surface language level runtime library only (the frontend inserts the proper calls), or into ASR's `IntrinsicFunction` or a dedicated ASR node:
+
+* Does the optimizer or the backend currently (or in the near future) require specific knowledge about `X` in order to optimize/generate code? If not -> surface language runtime
+* If yes, implement the function `X` using building blocks that are language independent: `X1`, `X2`, `X3`. For a given building block (function) `X1`, `X2`, `X3`, is it "pure" (deterministic and side-effect-free) and can it be implemented using existing ASR constructs in the surface level? If so -> `IntrinsicFunction`.
+* If not, see if it makes sense to have a dedicated ASR node, or figure out a new specific design
+
 # Possible Ambiguities
 
 ### Distinguishing between a pointer and a non-pointer variable
