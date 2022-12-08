@@ -317,6 +317,35 @@ References:
 * https://www.boost.org/doc/libs/develop/libs/safe_numerics/doc/html/index.html
 * https://github.com/PeterSommerlad/PSsimplesafeint
 
+# Dependencies between symbols (Variables, Functions, Derived types, etc.)
+
+We say that a symbol `x` depends on a symbol `y` when `x` needs to use `y` in its definition. For example if a function `f` calls `g` then `f` depends on `g`. Similarly if a variable `a` is declared as `int a = b + c` then `a` depends on `b` and `c`. This means that dependencies of a symbol must be declared before itself otherwise it would be an error case. There are two ways to handle this,
+
+1. **Enforcing dependencies at the syntax level** - In this approach we don't track dependencies on our own i.e., in the compiler. We just follow the order provided by the user in their code. Hence the syntax level. For example if user declares,
+
+```python
+a: i32 = 0;
+b: i32 = a;
+c: i32 = b;
+``` 
+
+then the generated would look like,
+
+```c
+int32_t a = 0;
+int32_t b = a;
+int32_t c = b;
+```
+
+So as you can see we just took the order as provided by the user. In the ASR this will be implemented by adding a vector in the `SymbolTable` class. This vector will store the symbols in the exact same order as they are declared in the syntax by the user.
+
+2. **Storing dependencies in each symbol** - In this approach we store dependencies of each symbol in its node in the ASR. `Variable`, `Function`, `Struct` each have a dependency vector. Then in the backend we create dependency graph of these symbols, topologically sort this graph and then declare symbols in the sorted order.
+
+One disadvantage of first approach is that we don't know how to parallelise because its a global order. That's not the case with second approach.
+
+One disadvantage of second approach is that we need to keep track of dependencies in AST to ASR transitions. This invites more bugs. However, ASR verify is (and can be made) strong enough to raise errors in case of in-correct dependencies of a symbol.
+
+
 # Links
 
 Here are some older relevant documents for reference:
