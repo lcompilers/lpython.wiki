@@ -150,6 +150,92 @@ This still leaves many possible design decisions, such as:
 * Function signatures could be types, and stores in the type table
 * Idea: types could just be stored in the symbol table, some already are (class/derived type). Some common types like current Integer+kinds (such as `i32`) could be stored in the global symbol table always, custom types (function signatures, classes, derived types, etc.) could be stored in the symbol table where they first appear; if they are needed as part of a function definition, they could be stored inside the function's symbol table and referenced there; types are then equal if and only if they have the same pointer (serialization/deserialization machinery will handle this properly). If a type is declared in one module and used elsewhere, it has to be accessed via ExternalSymbol, just like any other symbol.
 
+# Types and Symbol Table
+
+ASR should have a chained (scoped) symbol table. A symbol table (sometimes
+called compile-time environment) is composed of two parts:
+
+* a mapping of symbol names (strings) to the corresponding symbol information
+* pointer to parent symbol table/scope/environment
+
+For our purposes, a _type_ is a mathematical set of values and a set of allowed
+operations on those values. The set can be finite or infinite.  Examples:
+
+* The `i8` type is a finite set of 256 integer values between -128, ..., +127;
+  the operations that are currently allowed in ASR include arithmetic
+  operations, comparisons, casting.
+* Other finite sets: `i16`, `i32`, `i64`, `f32`, `f64`, `c32`, `c64`, `bool`
+* Function type, such as `(i32, i32) -> i32`, has infinite number of values (all
+  possible function implementations that satisfy this signature)
+* Strings are an infinite set of all strings of all sizes
+* Other infinite sets: BigInt
+* Tuples, Lists, Dicts, Sets, Structs can be finite or infinite, depending on
+  the element type (`Tuple[i8,i8]` is finite, but `Tuple[str, str]` is infinite)
+
+All infinite sets are practically limited by machine limits.
+
+The types in ASR are currently (January 2023) represented by the `ttype` nodes:
+
+    ttype
+        = Integer(int kind, dimension* dims)
+        | Real(int kind, dimension* dims)
+        | Complex(int kind, dimension* dims)
+        | Character(int kind, int len, expr? len_expr, dimension* dims)
+        | Logical(int kind, dimension* dims)           
+        | Set(ttype type)
+        | List(ttype type)                                           
+        | Tuple(ttype* type)
+        | Struct(symbol derived_type, dimension* dims)
+        | Enum(symbol enum_type, dimension *dims)
+        | Union(symbol union_type, dimension *dims)
+        | Class(symbol class_type, dimension* dims)
+        | Dict(ttype key_type, ttype value_type)
+        | Pointer(ttype type)
+        | Const(ttype type)
+        | CPtr()
+        | TypeParameter(identifier param, dimension* dims)
+
+## Expressions
+
+Every expression (`expr`) node has a type, by having the `ttype type` parameter.
+
+Example:
+
+    | IntegerBinOp(expr left, binop op, expr right, ttype type, expr? value)
+
+
+## Function Types
+
+A function type is represented by the types of the parameters and the type
+of the result, as well as various metadata (such as inline, static, ABI,
+side-effects-free, deterministic, etc.).
+
+The function parameters or the result can be an array whose length is
+determined by some expression involving other parameters (such as
+`integer, intent(out) :: X(size(A))`).
+
+The function type could be represented by a `ttype` node `FunctionType`:
+
+    | FunctionType(ttype* params, ttype? return_var,
+        abi abi, deftype deftype, string? bindc_name, bool elemental, bool pure,
+        bool module, bool inline, bool static, ttype* type_params, symbol*
+        restrictions, bool is_restriction)
+
+Other parameters can be referenced via a new `expr` node
+`FunctionParam(int param_number, ttype type)`.
+
+Open questions how to handle:
+
+* Optional parameters
+* Intent (in, out, inout, unspecified)
+* Allocatable
+
+Idea: Allocatable could be part of the type; intent and optional can
+be represented as extra members of `FunctionType`.
+
+Note: in the function definition the function has parameters. At the call site
+the expressions put into the parameter slots are called arguments.
+
 # Runtime Library
 
 There are many designs possible, we initially opted to implement as much of the runtime
