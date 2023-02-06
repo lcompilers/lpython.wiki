@@ -27,24 +27,13 @@ Potential mentors:
 * Rohit Goswami
 * Thirumalai Shaktivel
 * Smit Lunagariya
+* Luthfan Lubis
 
 # High Priority
 
-## Very fast parser to AST
-
-Right now we use the CPython itself to do the parsing to CPython AST, then we convert to LPython AST from Python: https://github.com/lcompilers/lpython/blob/f81caecd9897ac38cc6c08eb8ca22793cbb1dddc/src/runtime/lpython_parser.py, serialize to a file, and deserialize from C++. That is a slow process. In order to get as fast a parser as possible, we need to parse from C++ and generate the AST nodes directly. To do that, we should explore whether the CPython parser (implemented in C) could be used. If not, we should write our own parser using re2c and Bison.
-
-__Expected outcomes:__ LPython can parse any Python code to AST using its own very fast parser.
-
-__Skills preferred:__ Python and C++ programming
-
-__Difficulty:__ intermediate, 350 hours
-
-**Mentors** - Ondřej Čertík, Thirumalai Shaktivel
-
 ## Implement Generics
 
-Currently LPython requires all arguments to functions to be typed. In this project, we will extend LPython to be able to compile functions where argument types are templates (generic programming). The untyped function becomes a generic function, and then when it is used with concrete types, the template gets instantiated at compile-time, ahead of time.
+LPython has initial generics implemented, they allow to write functions that accept generic arguments and are instantiated at the call site using the actual types provided by the user. In this project we will extend it to many more cases and implement enough features so that we can implement the standard library and NumPy using generics.
 
 __Expected outcomes:__ LPython can compile untyped code using generics.
 
@@ -52,7 +41,7 @@ __Skills preferred:__ Python and C++ programming
 
 __Difficulty:__ intermediate, 350 hours
 
-**Mentors** - Ondřej Čertík, Rohit Goswami, Gagandeep Singh
+**Mentors** - Ondřej Čertík, Rohit Goswami, Gagandeep Singh, Luthfan Lubis
 
 ## Implementation of features on the ASR and LLVM level
 
