@@ -114,16 +114,37 @@ __Mentors:__ Ondřej Čertík ([@certik](https://github.com/certik)), Naman Gera
 
 # Medium Priority
 
+## Improve WebAssembly (WASM) backend
+
+LPython has a very fast WASM backend that can translate large parts of ASR to WASM. This project would work on making the WASM work for all of ASR, by adding tests and implementing missing features. As every backend in LPython, the backend receives the code as [ASR](https://github.com/lcompilers/lpython/blob/00ba081f0bf0bb52e9606ba7bfcbfbb0d195ff38/src/libasr/ASR.asdl), and it recursively walks over each ASR node and generates WASM code.
+
+__Mentors:__
+Ondrej Certik ([@certik](https://github.com/certik)), Gagandeep Singh, Ubaid Shaikh 
+
+__Difficulty:__ intermediate, 350 hours
+
 ## Improve x86 code generation
 
-LPython has a very fast x86 code generation backend implemented in [asr_to_x86.cpp](https://gitlab.com/lfortran/lfortran/-/blob/e53817bf2c44eccf83aa50f12c395954089f895c/src/lfortran/codegen/asr_to_x86.cpp) which allows very fast compiling (many times faster than going via LLVM). The x86 backend does not do any optimizations, so it is meant to be used in Debug mode only. As every backend in LPython, the backend receives the code as [ASR](https://gitlab.com/lfortran/lfortran/-/blob/0391231553932e7df230c7c88bc05528d5348f85/grammar/ASR.asdl), and it recursively walks over each ASR node and generates x86 machine code.
+LPython has WASM to x86_64 code generation backend implemented which allows very fast compiling (many times faster than going via LLVM). The x86 backend does not do any optimizations, so it is meant to be used in Debug mode only. The backend recieves WASM code and creates an x86_64 ELF binary.
 
-The purpose of this project would be to extend this backend to cover more Python features.
+The purpose of this project would be to extend this backend to cover more LPython/WASM features.
 
 If you have any questions, please do not hesitate to ask, we can discuss or provide more details.
 
 __Mentors:__
-Ondrej Certik ([@certik](https://github.com/certik)), Gagandeep Singh
+Ondrej Certik ([@certik](https://github.com/certik)), Gagandeep Singh, Ubaid Shaikh 
+
+__Difficulty:__ intermediate, 350 hours
+
+
+## Create WASM->Apple/M1 backend
+
+This project would create an initial WASM to Apple M1 backend. It would work similarly to the WASM->x86 backend, but it would generate ARM code and MachO binary format that works on Apple M1.
+
+If you have any questions, please do not hesitate to ask, we can discuss or provide more details.
+
+__Mentors:__
+Ondrej Certik ([@certik](https://github.com/certik)), Gagandeep Singh, Ubaid Shaikh 
 
 __Difficulty:__ intermediate, 350 hours
 
