@@ -65,19 +65,8 @@ Ondrej Certik ([@certik](https://github.com/certik)), Gagandeep Singh
 
 ## Allow running LPython in the browser
 
-This project would entail working with LPython, LLVM, Emscripten,
-and Webassembly to allow running LPython in the browser.
+We have a demo of LPython running in the browser using WASM here: https://www.ubaidshaikh.me/lcompilers_web_frontend/lpython, the goal of this project would be to improve the user interface. Here is a list of issues that the project can work on fixing: https://github.com/lfortran/lcompilers_frontend/issues
 
-- use LLVM and Emscripten to compile LPython code to Webassembly
-- create custom Webassembly backend for LPython and compile LPython itself to Webassembly
-
-Relevant issues:
-
-* https://gitlab.com/lfortran/lfortran/-/issues/583
-* https://gitlab.com/lfortran/lfortran/-/merge_requests/1549
-* https://gitlab.com/lfortran/lfortran/-/merge_requests/1385
-
-__Expected outcomes:__ LPython can compile Python code, as well as bootstrap itself, to Weabassembly.
 
 __Skills preferred:__ Python and C++ programming
 
@@ -87,7 +76,7 @@ __Difficulty:__ intermediate, 350 hours
 
 ## Language Server
 
-This project would be used to first serialize the ASR and then use it within a language server.
+This project would be used to implement language server features like find a symbol declaration and expose it to a language server written in TypeScript that works out of the box in VSCode.
 
 __Expected outcomes:__ LPython can be used as a Python language server that can be used in other software such as source code editors and IDEs.
 
