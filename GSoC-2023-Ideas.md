@@ -31,6 +31,18 @@ Potential mentors:
 
 # High Priority
 
+## Compile benchmarking code written in Python with LPython and improving LPython's performance on these benchmarks
+
+https://benchmarksgame-team.pages.debian.net/benchmarksgame/fastest/python.html contains all the benchmark codes written for various problems such as n-body, sepctral norm, mandelbrot. The workflow would involve first doing bug fixes to compile the code (modifying the input code would be okay) with LPython and producing correct outputs. Then, improving LPython to perform better or equivalent to other benchmarks written in compiled languages such as C/C++.
+
+Expected outcomes: LPython can compile as many benchmark codes as possible. Performing better than other compilers would be an additional plus.
+
+Skills preferred: Python and C++ programming
+
+Difficulty: intermediate/hard, 350 hours
+
+Mentors - Gagandeep Singh (Github - [@czgdp1807](https://github.com/czgdp1807))
+
 ## Implement Generics
 
 LPython has initial generics implemented, they allow to write functions that accept generic arguments and are instantiated at the call site using the actual types provided by the user. In this project we will extend it to many more cases and implement enough features so that we can implement the standard library and NumPy using generics.
