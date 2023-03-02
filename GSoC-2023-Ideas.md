@@ -43,6 +43,18 @@ Difficulty: intermediate/hard, 350 hours
 
 Mentors - Gagandeep Singh (Github - [@czgdp1807](https://github.com/czgdp1807))
 
+## Implementing and improving advanced data structures such as `dict`, `list`, `set` etc.
+
+Data structures such as `dict`, `list` have been partially implemented in LPython and some like `set` haven't been touched yet. This project would involve improving the support for already implemented data structures and adding new ones. We would also benchmark our implementations with the equivalents in other languages such as (`list` vs `std::vector`, `set` vs `std::set`, `dict` vs `std::unordered_map`).
+
+Expected outcomes: Increased support for advanced data structures in LPython. Performing better in benchmarks is an additional plus.
+
+Skills preferred: C++ Programming, Python. LLVM familiarity would be a plus but not necessary (you can learn this on the fly).
+
+Mentors - Gagandeep Singh (Github - [@czgdp1807](https://github.com/czgdp1807))
+
+Relevant PRs and issues - https://github.com/lcompilers/lpython/issues/983, https://github.com/lcompilers/lpython/issues/941, https://github.com/lcompilers/lpython/pull/1111. No issue for `set` has been opened yet but it has the same priority as other data structures for this particular project.
+
 ## Implement Generics
 
 LPython has initial generics implemented, they allow to write functions that accept generic arguments and are instantiated at the call site using the actual types provided by the user. In this project we will extend it to many more cases and implement enough features so that we can implement the standard library and NumPy using generics.
