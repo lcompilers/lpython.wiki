@@ -5,6 +5,7 @@ Welcome to the lpython wiki!
 ## 2023
 
 [[GSoC 2023 Ideas]]
+
 [[GSoC 2023 Student Instructions]]
 
 ## 2022
