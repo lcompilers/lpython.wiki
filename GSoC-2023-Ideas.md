@@ -113,7 +113,7 @@ __Mentors:__ Ondřej Čertík ([@certik](https://github.com/certik)), Smit Lunag
 
 ## Implement modules from the Python standard library
 
-The Python standard library has a lot of modules: https://docs.python.org/3/library/index.html.
+The Python standard library has a lot of modules: https://docs.python.org/3/library/index.html. However, the highest priority module is NumPy for enhancing array programming support of LPython. Even in NumPy we reduction functions like (`numpy.sum`, `numpy.mean`, etc) are the most important. We plan to implement them via intrinsic functions infrastructure recently added in LCompilers (see, `src/libasr/pass/intrinsic_function_registry.h` which will soon be a part of LPython). Rest every other module is low priority.
 
 The project includes discussing which modules will be needed for LPython (from a scientific computing perspective, in the beginning), creating a priority list, and then implementing each module properly. The aim of this project is to make LPython work for any Python code down the road.
 
@@ -121,7 +121,7 @@ See [#200](https://github.com/lcompilers/lpython/issues/200) as a related issue.
 
 __Skills preferred:__ Python and C++ programming
 
-__Difficulty:__ intermediate, 350 hours
+__Difficulty:__ hard, 350 hours
 
 __Mentors:__ Ondřej Čertík ([@certik](https://github.com/certik)), Naman Gera, Smit Lunagariya
 
