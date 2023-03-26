@@ -15,7 +15,7 @@ Here are a few projects for inspiration, they contain a mix of well-developed id
 
 # Patch Requirement
 
-We have a patch requirement in order to consider your application. Please send a patch (Pull Request) to LPython that has to be merged by the time the application period closes (April 19). You can fix or improve anything you like. If you have any questions, please contact us (for example on Zulip) and we will help.
+We have a patch requirement in order to consider your application. Please send a patch (Pull Request) to LPython that has to be merged by the time the application period closes (April 4). You can fix or improve anything you like. If you have any questions, please contact us (for example on Zulip) and we will help.
 
 
 # Mentors
