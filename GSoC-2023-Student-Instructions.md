@@ -1,3 +1,8 @@
+## How to submit a proposal
+
+Submit a proposal to Python Software Foundation, put LFortran in the title.
+
+
 ## GSoC Contributor application template
 
 **Please put the following information at the top of your proposal.**
