@@ -296,6 +296,16 @@ Here is how to decide if a given function `X` belongs into the surface language 
 * If yes, implement the function `X` using building blocks that are language independent: `X1`, `X2`, `X3`. For a given building block (function) `X1`, `X2`, `X3`, is it "pure" (deterministic and side-effect-free) and can it be implemented using existing ASR constructs in the surface level? If so -> `IntrinsicFunction`.
 * If not, see if it makes sense to have a dedicated ASR node, or figure out a new specific design
 
+
+### High Level Design
+
+We want to delay choices for a particular API to implement something as long as possible. For example, we used to just use a particular frontend implementation for sin/cos (a generic function with a specific version that is used for single/double precision). This is committing to a specific API and/or implementation upfront, and it is effectively lowering of the AST, not raising. Rather, as with the new design, we want to represent the operation ("sin(x)") using the `IntrinsicScalarFunction` node, and much later during optimizations to decide how it will be implemented, and transform `IntrinsicScalarFunction` into something else, whether a particular C implementation, or ASR implementation, or perhaps some GPU backend implementation.
+
+So we want to delay this choice. At the same time we usually want this choice to still happen at the ASR level using an ASR->ASR pass that transforms the `IntrinsicScalarFunction` node into some particular implementation, and then we can apply further ASR passes to further optimize the result.
+
+Then in the backend ideally we do not deal with this at all. The only `IntrinsicScalarFunction` that we want to deal with in the backend are those that the backend can implement using some special instructions. Everything else, such as calling a C/API (Cuda, CPython, OpenMP, etc.) should be done at the ASR level, not in the backend, since the backend can't do anything special if we are just calling a C/API.
+
+
 # Possible Ambiguities
 
 ### Distinguishing between a pointer and a non-pointer variable
