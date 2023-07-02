@@ -305,6 +305,7 @@ So we want to delay this choice. At the same time we usually want this choice to
 
 Then in the backend ideally we do not deal with this at all. The only `IntrinsicScalarFunction` that we want to deal with in the backend are those that the backend can implement using some special instructions. Everything else, such as calling a C/API (Cuda, CPython, OpenMP, etc.) should be done at the ASR level, not in the backend, since the backend can't do anything special if we are just calling a C/API.
 
+Relevant issue: https://github.com/lcompilers/lpython/issues/1996
 
 # Possible Ambiguities
 
