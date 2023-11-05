@@ -1,5 +1,3 @@
-# Design of Vector Arrays in ASR
-
 ### Current Approach
 
 To represent SIMD arrays, we currently have `Array_t` with its physical type as `SIMD`. Now in the ASR Passes or Backends, we might need to do some special checking/handling for `SIMD` arrays. For example, if we have to skip the `SIMD` array processing in some pass (for example `array_op` pass), we do the following at (several) places wherever it is needed:
