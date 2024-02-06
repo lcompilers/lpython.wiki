@@ -2,6 +2,12 @@ Welcome to the lpython wiki!
 
 # GSoC
 
+## 2024
+
+[[GSoC 2024 Ideas]]
+
+[[GSoC 2024 Student Instructions]]
+
 ## 2023
 
 [[GSoC 2023 Ideas]]
