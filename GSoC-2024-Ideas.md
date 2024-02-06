@@ -4,6 +4,8 @@ However, feel free to propose any project idea that you like to improve [LPython
 
 https://github.com/lcompilers/lpython/issues
 
+And our dedicated issue for GSoC ideas for 2024: https://github.com/lcompilers/lpython/issues/2472
+
 If you are interested in applying, please get in touch with us at either our Zulip chat or our mailing list:
 
 * https://lfortran.zulipchat.com (LPython channel)
