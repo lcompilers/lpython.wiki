@@ -30,7 +30,8 @@ Potential mentors:
 * Thirumalai Shaktivel
 * Ubaid Shaikh
 * Pranav Goswami
-* Luthfan Lubis
+* Luthfan Lubis 
+* Anutosh Bhat
 
 # High Priority
 
