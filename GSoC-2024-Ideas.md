@@ -126,7 +126,7 @@ __Skills preferred:__ Python and C++ programming
 
 __Difficulty:__ hard, 350 hours
 
-__Mentors:__ Ondřej Čertík ([@certik](https://github.com/certik)), Naman Gera, Smit Lunagariya
+__Mentors:__ Ondřej Čertík ([@certik](https://github.com/certik)), Smit Lunagariya
 
 
 # Medium Priority
